@@ -152,7 +152,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] `apps/template-base/` (Next.js 16 app)
 - [x] `packages/types`, `packages/ui`, `packages/seo`, `packages/tailwind-config`, `packages/eslint-config`, `packages/typescript-config`
 - [ ] `packages/blocks` (the block library)
-- [ ] `packages/integrations` (whatsapp/email/analytics/payment)
+- [x] `packages/integrations` (whatsapp/email/analytics — payment deferred)
 - [ ] `packages/presets` (4 industry presets)
 - [ ] `apps/template-base/content/` (site.config.ts + data/*.ts)
 - [ ] `apps/template-base/app/(marketing)/{tentang,layanan,produk,galeri,blog,faq,kontak}/page.tsx`
@@ -210,9 +210,9 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [ ] MDX content (`@next/mdx`)
 - [ ] Sanity (saat 5+ klien)
 - [ ] Supabase (forms, leads)
-- [x] Email: **Nodemailer + Gmail SMTP** (free, dipilih user — bukan Resend per PRD)
-- [x] WA notif: **Fonnte free tier** (pilih user — sesuai PRD)
-- [x] WA chat: **wa.me link**
+- [x] Email: **Nodemailer + Gmail SMTP** (free, dipilih user — bukan Resend per PRD) — `@webcraft/integrations/email`
+- [x] WA notif: **Fonnte free tier** — `@webcraft/integrations/whatsapp` `fonnteSend`
+- [x] WA chat: **wa.me link** — `@webcraft/integrations/whatsapp` `buildWaLink`
 - [ ] Payment: Midtrans/Xendit (saat butuh)
 - [ ] Vercel Analytics + Plausible
 - [x] Hosting: Vercel (free tier)
@@ -251,7 +251,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] `feature/pkg-tailwind-config` — Tailwind v4 `@theme` tokens + base + preset
 - [x] `feature/pkg-ui` — Shadcn primitives (Button/Card/Input/Dialog/Accordion + cn)
 - [x] `feature/pkg-seo` — metadata, JSON-LD, sitemap, robots, llms.txt
-- [ ] `feature/pkg-integrations` — wa.me + Fonnte, Nodemailer + Gmail SMTP, GA4/GTM
+- [x] `feature/pkg-integrations` — wa.me + Fonnte, Nodemailer + Gmail SMTP, GA4/GTM/MetaPixel
 - [ ] `feature/pkg-blocks-core` — Hero×4, Features×3, CTA×4, Footer×2, Contact×3, FAQ, Testimonials×3
 - [ ] `feature/pkg-blocks-catalog` — Catalog×3 (universal: products/services/portfolio)
 - [ ] `feature/preset-local-service` — preset config + content templates + recommended sequences
