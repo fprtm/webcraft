@@ -1,0 +1,180 @@
+#!/usr/bin/env bun
+/**
+ * `bun new-client` — interactively scaffold a new client config.
+ *
+ * Generates `apps/template-base/content/site.config.ts` from prompts so a new
+ * site can be live in < 5 minutes (PRD BAB 4.4). Re-running prompts to
+ * overwrite is gated by an explicit confirmation.
+ */
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { createInterface } from 'node:readline/promises';
+import { stdin, stdout } from 'node:process';
+import { localServicePreset } from '@webcraft/presets';
+import type { IndustryPreset, SiteConfig } from '@webcraft/types';
+
+const rl = createInterface({ input: stdin, output: stdout });
+
+async function ask(q: string, fallback?: string): Promise<string> {
+  const suffix = fallback ? ` (${fallback})` : '';
+  const ans = (await rl.question(`${q}${suffix}: `)).trim();
+  return ans || fallback || '';
+}
+
+async function askBool(q: string, fallback = true): Promise<boolean> {
+  const def = fallback ? 'Y/n' : 'y/N';
+  const ans = (await rl.question(`${q} (${def}): `)).trim().toLowerCase();
+  if (!ans) return fallback;
+  return ans === 'y' || ans === 'yes';
+}
+
+async function askPreset(): Promise<IndustryPreset> {
+  console.log('\nPilih preset industri:');
+  console.log('  1) local-service     (salon, klinik, bengkel — default)');
+  console.log('  2) product-showcase  (UMKM produk fisik)');
+  console.log('  3) booking-first     (jasa berbasis jadwal)');
+  console.log('  4) catalog-heavy     (property, e-commerce ringan)');
+  const ans = (await rl.question('Pilihan [1-4] (1): ')).trim();
+  switch (ans) {
+    case '2':
+      return 'product-showcase';
+    case '3':
+      return 'booking-first';
+    case '4':
+      return 'catalog-heavy';
+    default:
+      return 'local-service';
+  }
+}
+
+async function main() {
+  console.log('\n🚀 WebCraft — new client scaffolding\n');
+
+  const name = await ask('Nama bisnis', 'Klien Baru');
+  const tagline = await ask('Tagline singkat', 'Tagline bisnis Anda');
+  const description = await ask('Deskripsi (1-2 kalimat)', tagline);
+  const domain = await ask('Domain produksi (tanpa https)', 'klienbaru.com');
+  const preset = await askPreset();
+
+  const whatsapp = await ask(
+    'Nomor WhatsApp (format internasional tanpa +, mis. 6281234567890)',
+    '628000000000',
+  );
+  const phone = await ask('Telepon publik (boleh sama dengan WA)', `+${whatsapp}`);
+  const email = await ask('Email publik', `hello@${domain}`);
+  const address = await ask('Alamat lengkap', 'Jl. Contoh No. 1');
+  const city = await ask('Kota', 'Jakarta');
+  const province = await ask('Provinsi', 'DKI Jakarta');
+
+  const primaryColor = await ask(
+    'Warna primer (oklch / hex)',
+    'oklch(0.6 0.18 25)',
+  );
+
+  const aeoEnabled = await askBool('Aktifkan llms.txt + AEO?', true);
+  const floatingWA = await askBool('Aktifkan tombol WA mengambang?', true);
+
+  const targetRel = await ask(
+    'Path tujuan (relatif dari root)',
+    'apps/template-base/content/site.config.ts',
+  );
+  const target = resolve(process.cwd(), targetRel);
+
+  if (existsSync(target)) {
+    const ok = await askBool(
+      `\n⚠️  ${targetRel} sudah ada. Timpa?`,
+      false,
+    );
+    if (!ok) {
+      console.log('Dibatalkan. Tidak ada file yang ditulis.');
+      rl.close();
+      return;
+    }
+  }
+
+  // Build config from preset homepage default.
+  const homepage =
+    preset === 'local-service'
+      ? localServicePreset.defaultHomepage
+      : [
+          { block: 'hero' as const, data: 'hero' },
+          { block: 'cta' as const, data: 'ctaWa' },
+          { block: 'footer' as const, data: 'footer' },
+        ];
+
+  const config: SiteConfig = {
+    name,
+    tagline,
+    description,
+    domain,
+    preset,
+    locale: 'id-ID',
+    brand: {
+      primaryColor,
+      secondaryColor: 'oklch(0.7 0.12 200)',
+      accentColor: 'oklch(0.8 0.15 80)',
+      fontHeading: 'Playfair Display',
+      fontBody: 'Inter',
+      logoLight: '/logo-light.svg',
+      favicon: '/favicon.ico',
+      radius: 'rounded',
+    },
+    contact: {
+      whatsapp,
+      waDefaultMessage: `Halo ${name}, saya tertarik dengan layanan Anda.`,
+      phone,
+      email,
+      address,
+      city,
+      province,
+      coordinates: { lat: -6.2, lng: 106.8 },
+      operationalHours: [
+        { day: 'Senin - Jumat', hours: '09:00 - 18:00' },
+        { day: 'Sabtu', hours: '09:00 - 15:00' },
+        { day: 'Minggu', hours: 'Tutup' },
+      ],
+    },
+    social: {},
+    seo: {
+      keywords: [name.toLowerCase(), city.toLowerCase()],
+      schemaType: 'LocalBusiness',
+      priceRange: '$$',
+      paymentAccepted: ['Cash'],
+      aeoEnabled,
+    },
+    integrations: {},
+    features: {
+      blog: false,
+      productCatalog: false,
+      onlineBooking: false,
+      multiLanguage: false,
+      darkMode: false,
+      floatingWA,
+    },
+    pages: { home: homepage },
+  };
+
+  const fileBody = `import type { SiteConfig } from '@webcraft/types';
+
+/**
+ * Generated by \`bun new-client\` — edit freely.
+ */
+export const site: SiteConfig = ${JSON.stringify(config, null, 2)};
+`;
+
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, fileBody, 'utf8');
+
+  console.log(`\n✅ Ditulis ke ${targetRel}`);
+  console.log('   Langkah berikutnya:');
+  console.log('     1. bun install');
+  console.log('     2. bun run dev   # buka http://localhost:3000');
+  console.log('     3. Isi content/data/home.ts dengan konten asli');
+  rl.close();
+}
+
+main().catch((err: unknown) => {
+  console.error(err);
+  rl.close();
+  process.exit(1);
+});
