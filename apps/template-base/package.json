@@ -13,6 +13,7 @@
   "dependencies": {
     "@webcraft/blocks": "*",
     "@webcraft/integrations": "*",
+    "@webcraft/presets": "*",
     "@webcraft/seo": "*",
     "@webcraft/tailwind-config": "*",
     "@webcraft/types": "*",

@@ -1,5 +1,13 @@
 import type { Metadata } from 'next';
 import { Inter, Playfair_Display } from 'next/font/google';
+import {
+  GoogleAnalytics,
+  GoogleTagManager,
+  GoogleTagManagerNoscript,
+  MetaPixel,
+} from '@webcraft/integrations/analytics';
+import { buildMetadata } from '@webcraft/seo';
+import { site } from '../content/site.config';
 import './globals.css';
 
 const fontBody = Inter({
@@ -14,11 +22,7 @@ const fontHeading = Playfair_Display({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: 'WebCraft Template',
-  description:
-    'Industry-Agnostic Premium Website Boilerplate untuk UMKM Indonesia',
-};
+export const metadata: Metadata = buildMetadata({ site });
 
 export default function RootLayout({
   children,
@@ -26,8 +30,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${fontBody.variable} ${fontHeading.variable}`}>
-      <body>{children}</body>
+    <html
+      lang={site.locale ?? 'id'}
+      className={`${fontBody.variable} ${fontHeading.variable}`}
+    >
+      <body>
+        <GoogleTagManagerNoscript containerId={site.integrations.googleTagManager} />
+        {children}
+        <GoogleAnalytics measurementId={site.integrations.googleAnalytics} />
+        <GoogleTagManager containerId={site.integrations.googleTagManager} />
+        <MetaPixel pixelId={site.integrations.metaPixel} />
+      </body>
     </html>
   );
 }
