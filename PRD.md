@@ -1,0 +1,323 @@
+# WebCraft Boilerplate — PRD v3.0
+
+> **Industry-Agnostic Premium Website Boilerplate untuk UMKM Indonesia**
+> Composable Blocks · Single Config · SEO + AEO by Default
+>
+> Stack: Next.js 16 + Turborepo + Bun + Tailwind v4 + Shadcn UI + Framer Motion + MDX
+> Living document — checkbox = sudah/belum dikerjakan di repo ini.
+
+---
+
+## Legend
+
+- `[x]` Done — sudah ada di codebase, terverifikasi build/types/lint hijau
+- `[~]` Partial — sebagian dikerjakan, masih ada bagian yang belum
+- `[ ]` Not started
+
+---
+
+## BAB 1 — Konteks Pasar (referensi, non-actionable)
+
+Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, kompetitor 4 tier Rp 99rb–50jt+, 8 gap pasar) dipertahankan apa adanya dari PRD asli sebagai konteks. Tidak ada item buildable di sini — gunakan saat menulis copy landing page WebCraft sendiri di Phase 4.
+
+---
+
+## BAB 2 — Target Segment & Industry Adaptability
+
+### Definisi & Persona (referensi)
+- Target: UMKM omzet 100jt–5M/tahun, decision maker = owner, sudah aktif digital, mindset investment
+- 3 persona representatif: fashion (Mbak Sasa), klinik (Dr. Andi), F&B (Pak Bayu)
+
+### 4 Industry Preset (buildable)
+- [ ] **`local-service`** — klinik, salon, bengkel, jasa konsultan (preset file + default block sequence)
+- [ ] **`product-showcase`** — fashion, kerajinan, beauty, F&B retail
+- [ ] **`booking-first`** — wedding organizer, fotografer, kursus, coaching
+- [ ] **`catalog-heavy`** — distributor, B2B kecil, properti, dealer
+
+> Status types: `IndustryPreset` union + `INDUSTRY_PRESETS` const sudah ada di `@webcraft/types` (`packages/types/src/preset.ts`). Yang belum: file konfigurasi preset di `packages/presets/`.
+
+---
+
+## BAB 3 — SEO + AEO Strategy
+
+### 3.2 Technical SEO
+
+#### 3.2.1 Metadata
+- [x] `buildMetadata({ site, page })` — title/description/OG/Twitter/canonical/robots/locale ([packages/seo/src/metadata.ts](packages/seo/src/metadata.ts))
+- [x] `metadataBase` + `alternates.canonical`
+- [x] OG image (1200×630), Twitter `summary_large_image`
+- [ ] Dynamic per-page OG image generator (`app/api/og/[slug]/route.tsx`)
+
+#### 3.2.2 Structured Data (JSON-LD)
+- [x] `localBusinessSchema` (auto-adapts ke `site.seo.schemaType`: LocalBusiness/MedicalBusiness/ProfessionalService/Restaurant/Store/HealthAndBeautyBusiness/dll)
+- [x] `breadcrumbSchema` (BreadcrumbList)
+- [x] `faqSchema` (FAQPage — kunci AEO)
+- [x] `serviceSchema`
+- [x] `productSchema` (dengan availability)
+- [x] `reviewSchema` (Review + AggregateRating)
+- [ ] `eventSchema` (opsional untuk wedding/course/workshop)
+
+#### 3.2.3 Sitemap & Robots
+- [x] `buildSitemap({ site, entries })` — `MetadataRoute.Sitemap`
+- [x] `buildRobots(site)` — allow `/`, disallow `/api`, `/admin` + sitemap reference
+- [x] `buildLlmsTxt({ site, highlights })` — AEO manifest
+- [ ] Wired ke `app/sitemap.ts`, `app/robots.ts`, `app/llms.txt/route.ts` di template-base
+- [ ] `robots.txt` explicitly allow GPTBot/ClaudeBot/PerplexityBot/Google-Extended
+
+#### 3.2.4 Core Web Vitals
+- [ ] Lighthouse CI di `scripts/lighthouse-check.ts` (gates: LCP<2s, INP<200ms, CLS<0.1, FCP<1.5s, TTFB<600ms)
+
+### 3.3 On-Page SEO
+- [ ] H1/H2/H3 hierarchy enforcement di blocks (linter atau test)
+- [ ] Image SEO: `next/image` with priority untuk hero, AVIF/WebP otomatis, alt mandatory di block API
+- [ ] URL Indonesian slug structure: `/tentang`, `/layanan`, `/produk`, `/galeri`, `/blog`, `/faq`, `/kontak`
+
+### 3.4 Local SEO
+- [x] Schema NAP via `localBusinessSchema` (alamat, koordinat, jam, payment methods)
+- [x] Footer block dengan NAP konsisten ([packages/blocks/src/footer/detailed-multi-column.tsx](packages/blocks/src/footer/detailed-multi-column.tsx))
+- [ ] Embed Google Maps block (block: map)
+- [ ] Onboarding checklist: GBP setup di docs/
+
+### 3.5 AEO
+- [x] `llms.txt` generator
+- [x] FAQ schema generator (siap dipakai blok FAQ)
+- [~] Q&A pattern templates di blok FAQ shipped via `accordion` variant; content templates per preset masih pending
+- [ ] Author/expertise signals untuk YMYL niche (Person + EducationalOccupationalCredential schema)
+
+---
+
+## BAB 4 — Developer Experience
+
+### 4.1 Prinsip DX
+- [x] Strict TypeScript, NodeNext + Bundler module resolution (per package)
+- [x] Hot reload Next.js 16 default
+- [x] Format on save via `.vscode/settings.json`
+
+### 4.2 Single Config (`site.config.ts`)
+- [x] `SiteConfig` interface lengkap: brand, contact, social, seo, integrations, features, pages ([packages/types/src/site-config.ts](packages/types/src/site-config.ts))
+- [x] `BlockInstance` discriminated union (block + variant + data)
+- [x] `IndustryPreset` enum
+- [ ] Contoh `content/site.config.ts` di template-base (currently no `content/` folder)
+- [x] Per-page `content/data/*.ts` (services, products, testimonials, faqs, team, stats, gallery) — home shipped at [apps/template-base/content/data/home.ts](apps/template-base/content/data/home.ts)
+
+### 4.3 CLI Scaffold
+- [ ] `bun new-client` interactive (Plop atau tsx + Inquirer): nama, niche, domain, brand color, WA — auto generate `site.config.ts`
+- [ ] Auto-clone template, auto-create GitHub repo + Vercel link (opsional/manual fallback)
+- [ ] Target < 5 menit dari prompt sampai `bun dev` running
+
+### 4.5 TypeScript Config
+- [x] `strict: true`
+- [x] `noUncheckedIndexedAccess: true`
+- [ ] `exactOptionalPropertyTypes: true`
+- [x] `paths` alias via workspace packages (`@webcraft/*`)
+
+### 4.6 Tooling
+- [x] ESLint flat config (`@webcraft/eslint-config` base + next + react-internal)
+- [x] Prettier + `prettier-plugin-tailwindcss`
+- [x] VS Code workspace settings
+- [ ] Husky + lint-staged pre-commit (eslint + prettier + tsc)
+- [ ] Plop / Turbo gen scaffold (`bun gen block`, `bun gen page`)
+- [ ] Vitest untuk utilities + block snapshots
+
+### 4.7 Naming Convention
+- [x] Documented (PRD BAB 4.7) — TBD enforcement via lint rule
+
+---
+
+## BAB 5 — Premium Standards
+
+### 5.1 Lima Pilar
+- [ ] **Pilar 1 — Identitas kuat**: brand color/font/logo override per klien (mekanisme via tokens.css ✓, contoh klien belum)
+- [ ] **Pilar 2 — Visual Hierarchy**: hero block harus jawab "ini bisnis apa / untuk saya / next action" dalam 5 detik
+- [ ] **Pilar 3 — Anti-Monoton**: color rhythm, layout alternation, spacing variation enforced di preset block sequences
+- [ ] **Pilar 4 — Animasi Purposeful**: Framer Motion (page load, scroll-in, hover, stagger, image reveal) + `prefers-reduced-motion` (CSS sudah ada, JS belum)
+- [x] **Pilar 5 — Mobile-First**: touch-action manipulation, body 16px min, no horizontal scroll, prefers-reduced-motion ([packages/tailwind-config/src/base.css](packages/tailwind-config/src/base.css))
+
+### 5.2 Design System
+- [x] Typography scale (display/H1/H2/H3/body/caption) — Tailwind v4 `@theme` ([packages/tailwind-config/src/tokens.css](packages/tailwind-config/src/tokens.css))
+- [x] Spacing system (Tailwind 8px scale default)
+- [x] Color system via CSS variables (oklch): primary, primary-foreground, secondary, accent, muted, foreground, border, ring, success, warning, destructive
+- [x] `--radius` token (sm/md/lg/xl)
+- [x] Font heading (Playfair) + body (Inter) wired via `next/font/google` ([apps/template-base/app/layout.tsx](apps/template-base/app/layout.tsx))
+
+---
+
+## BAB 6 — Block-Based Composable Architecture
+
+### 6.2 Repo Strategy
+- [x] Fork-per-client (monorepo template, no multi-tenant)
+- [x] Bun workspaces + Turborepo
+
+### 6.3 Folder Structure
+- [x] `apps/template-base/` (Next.js 16 app)
+- [x] `packages/types`, `packages/ui`, `packages/seo`, `packages/tailwind-config`, `packages/eslint-config`, `packages/typescript-config`
+- [~] `packages/blocks` (universal blocks shipped; catalog/gallery/team/pricing/stats/map/logo-cloud + industry-specific pending)
+- [x] `packages/integrations` (whatsapp/email/analytics — payment deferred)
+- [~] `packages/presets` (local-service shipped; product-showcase / booking-first / catalog-heavy pending)
+- [x] `apps/template-base/content/` (site.config.ts + data/*.ts) ([apps/template-base/content](apps/template-base/content))
+- [~] `apps/template-base/app/(marketing)/{tentang,layanan,produk,galeri,blog,faq,kontak}/page.tsx` (home rendered via blocks; sub-pages pending)
+- [~] `apps/template-base/app/api/{contact,booking,og}/route.{ts,tsx}` ([apps/template-base/app/api/contact/route.ts](apps/template-base/app/api/contact/route.ts) shipped; booking/og pending)
+- [~] `scripts/{new-client,seed-content,deploy-client,lighthouse-check}.ts` ([scripts/new-client.ts](scripts/new-client.ts) shipped; seed-content/deploy-client/lighthouse-check pending)
+
+### 6.4 Block Library
+
+#### Universal blocks
+- [x] **Hero** ×4 variants — `centered`, `split-with-cta`, `video-bg`, `minimal` ([packages/blocks/src/hero](packages/blocks/src/hero))
+- [x] **Features** ×3 — `icons-grid`, `alternating-image`, `cards-elevated` ([packages/blocks/src/features](packages/blocks/src/features))
+- [x] **Catalog** ×3 — `grid`, `list-detailed`, `masonry` (universal: products/services/portfolio) ([packages/blocks/src/catalog](packages/blocks/src/catalog))
+- [ ] **Gallery** ×3 — `masonry`, `grid-uniform`, `lightbox-carousel`
+- [x] **Testimonials** ×3 — `cards-grid`, `carousel`, `single-spotlight` ([packages/blocks/src/testimonials](packages/blocks/src/testimonials))
+- [ ] **Team** ×2 — `grid-photos`, `list-detailed`
+- [x] **FAQ** ×1 — `accordion` (auto-generates FAQPage schema) ([packages/blocks/src/faq](packages/blocks/src/faq))
+- [x] **CTA** ×4 — `banner-simple`, `banner-split`, `wa-floating`, `footer-cta` ([packages/blocks/src/cta](packages/blocks/src/cta))
+- [ ] **Pricing** ×2 — `table`, `cards`
+- [ ] **Stats** ×2 — `counter-row`, `bento-style`
+- [x] **Contact** ×3 — `form-with-info`, `info-only`, `form-elevated` ([packages/blocks/src/contact](packages/blocks/src/contact))
+- [ ] **Map** ×2 — `embed-google`, `embed-with-info`
+- [ ] **Logo Cloud** ×2 — `grid`, `marquee`
+- [x] **Footer** ×2 — `simple`, `detailed-multi-column` ([packages/blocks/src/footer](packages/blocks/src/footer))
+
+#### Industry-specific blocks (on-demand)
+- [ ] **Booking Widget** — Local Service / Booking-First
+- [ ] **Before-After Slider** — Local Service medical/aesthetic
+- [ ] **Menu** — F&B variant Product Showcase
+- [ ] **Property Listing** — Catalog-Heavy property
+- [ ] **Course Curriculum** — Booking-First edukasi
+- [ ] **Treatment List** — Local Service klinik
+- [ ] **Quote Builder** — Catalog-Heavy B2B
+
+> All variant types already declared in [packages/types/src/blocks.ts](packages/types/src/blocks.ts) (HeroVariant×4, FeaturesVariant×3, CatalogVariant×3, dst). Implementasinya = belum.
+
+### 6.5 Industry Preset System
+- [x] Preset interface (`IndustryPresetConfig`: id, name, defaultHomepage, defaultSchemaType, contentTemplates, recommendedPages, requiredData, optionalData, recommendedIntegrations) ([packages/presets/src/types.ts](packages/presets/src/types.ts))
+- [x] `local-service.ts` preset ([packages/presets/src/local-service.ts](packages/presets/src/local-service.ts))
+- [ ] `product-showcase.ts` preset
+- [ ] `booking-first.ts` preset
+- [ ] `catalog-heavy.ts` preset
+- [x] Block registry + config-driven page renderer di template-base ([apps/template-base/app/page.tsx](apps/template-base/app/page.tsx))
+
+### 6.6 SEO + AEO Package
+- [x] `buildMetadata`, schema generators (LocalBusiness/Service/Product/FAQ/Breadcrumb/Review), sitemap, robots, llms.txt — sudah di [packages/seo](packages/seo/)
+- [ ] React JSX components per schema (`<LocalBusinessJsonLd>`, `<FaqPageJsonLd>`, dst) — opsional, current API plain object enough
+
+### 6.7 Stack Detail
+- [x] Next.js 16 (PRD says 15, kita pakai 16 yang lebih baru)
+- [x] TypeScript 5.9
+- [x] Tailwind v4 (CSS-first config)
+- [x] Shadcn UI primitives subset (Button/Card/Input/Dialog/Accordion)
+- [ ] Framer Motion 11+
+- [ ] React Hook Form + Zod
+- [ ] MDX content (`@next/mdx`)
+- [ ] Sanity (saat 5+ klien)
+- [ ] Supabase (forms, leads)
+- [x] Email: **Nodemailer + Gmail SMTP** (free, dipilih user — bukan Resend per PRD) — `@webcraft/integrations/email`
+- [x] WA notif: **Fonnte free tier** — `@webcraft/integrations/whatsapp` `fonnteSend`
+- [x] WA chat: **wa.me link** — `@webcraft/integrations/whatsapp` `buildWaLink`
+- [ ] Payment: Midtrans/Xendit (saat butuh)
+- [ ] Vercel Analytics + Plausible
+- [x] Hosting: Vercel (free tier)
+- [x] Monorepo: Turborepo + Bun workspaces (PRD says pnpm — kita pakai bun)
+- [ ] Plop.js untuk scaffold
+
+---
+
+## BAB 7 — Workflow Klien (docs only, non-buildable)
+
+### 7.1–7.4 — referensi
+- [ ] **Docs**: `docs/onboarding-form-template.md` — fields per section
+- [ ] **Docs**: `docs/development-timeline-checklist.md` — Day 0–7 template
+- [ ] **Docs**: `docs/post-launch-care-schedule.md` — week 1, month 1/3/6/12
+
+---
+
+## BAB 8 — Pricing & Business Model (docs only)
+
+- [ ] **Docs**: `docs/pricing-packages.md` — Starter/Growth/Pro detail
+- [ ] **Docs**: `docs/add-ons-list.md`
+- [ ] **Docs**: `docs/retainer-tiers.md` — Care/Grow/Scale
+- [ ] **Docs**: `docs/sales-framing.md` — outcome-first script
+
+---
+
+## BAB 9 — Roadmap (mapped to git branches)
+
+### Phase 0 — Validation (non-engineering)
+- [ ] **Docs**: `docs/phase-0-sales-playbook.md` — 10–15 outreach script + pain log template
+
+### Phase 1 — Foundation Boilerplate (v0.1.0)
+- [x] `feature/repo-init` — gitignore, license, README
+- [x] `feature/monorepo-setup` — Turborepo + Bun, namespace `@webcraft/*`
+- [x] `feature/pkg-types` — SiteConfig, BlockInstance, all variant unions, data shapes, schema enums
+- [x] `feature/pkg-tailwind-config` — Tailwind v4 `@theme` tokens + base + preset
+- [x] `feature/pkg-ui` — Shadcn primitives (Button/Card/Input/Dialog/Accordion + cn)
+- [x] `feature/pkg-seo` — metadata, JSON-LD, sitemap, robots, llms.txt
+- [x] `feature/pkg-integrations` — wa.me + Fonnte, Nodemailer + Gmail SMTP, GA4/GTM/MetaPixel
+- [ ] `feature/pkg-blocks-core` — Hero×4, Features×3, CTA×4, Footer×2, Contact×3, FAQ, Testimonials×3
+- [ ] `feature/pkg-blocks-catalog` — Catalog×3 (universal: products/services/portfolio)
+- [ ] `feature/preset-local-service` — preset config + content templates + recommended sequences
+- [ ] `feature/app-template-base-renderer` — block registry, config-driven `app/page.tsx`
+- [ ] `feature/app-template-base-routes` — `(marketing)/{tentang,layanan,...}/page.tsx`
+- [ ] `feature/app-template-base-routes-api` — sitemap.ts, robots.ts, llms.txt route, contact form route
+- [ ] `feature/app-template-base-content` — example `content/site.config.ts` + `content/data/*.ts`
+- [ ] `feature/cli-new-client` — `bun new-client` interactive scaffold
+- [ ] `feature/lighthouse-ci-script` — `scripts/lighthouse-check.ts`
+- [ ] `release/v0.1.0` — bump versions, CHANGELOG, merge `develop` → `main`, tag
+
+### Phase 2 — Product Showcase (v0.2.0)
+- [ ] `feature/blocks-gallery` — masonry, grid-uniform, lightbox-carousel
+- [ ] `feature/blocks-stats` — counter-row, bento-style
+- [ ] `feature/blocks-team` — grid-photos, list-detailed
+- [ ] `feature/blocks-pricing` — table, cards
+- [ ] `feature/blocks-menu` — F&B specific
+- [ ] `feature/framer-motion` — page-load, scroll-in, hover, stagger, image-reveal
+- [ ] `feature/preset-product-showcase`
+- [ ] `release/v0.2.0`
+
+### Phase 3 — Booking-First & Catalog-Heavy (v0.3.0)
+- [ ] `feature/blocks-booking-widget` — calendar + form
+- [ ] `feature/blocks-before-after`
+- [ ] `feature/blocks-property-listing` — filter + search
+- [ ] `feature/preset-booking-first`
+- [ ] `feature/preset-catalog-heavy`
+- [ ] `feature/contact-form-full` — RHF + Zod + Nodemailer + Fonnte
+- [ ] `feature/blog-mdx` — MDX list/detail/RSS
+- [ ] `feature/i18n-id-en` — opsional add-on
+- [ ] `release/v0.3.0`
+
+### Phase 4 — Productize & Scale (docs + marketing, mostly non-engineering)
+- [ ] **Docs**: `docs/phase-4-marketing-checklist.md`
+- [ ] WebCraft sendiri di-build dengan WebCraft (eat own dogfood)
+
+---
+
+## BAB 10 — Success Metrics (definition only)
+
+### 10.2 Quality Gates (build-time enforced)
+- [ ] Lighthouse Performance > 90 mobile (Lighthouse CI)
+- [ ] Lighthouse SEO > 95 (Lighthouse CI)
+- [ ] Lighthouse Accessibility > 90 (Lighthouse CI)
+- [ ] Lighthouse Best Practices > 95 (Lighthouse CI)
+- [ ] Zero console error (manual gate)
+- [ ] FAQ schema valid (Schema Markup Validator — manual)
+- [x] `/llms.txt` route output valid (generator ready, route belum)
+- [ ] No horizontal scroll @ 375px (manual + visual regression future)
+
+### 10.3 DX Targets
+- [ ] CLI scaffold < 5 minutes (depends on `feature/cli-new-client`)
+- [x] Zero TypeScript error (current state: hijau)
+- [x] Build with cache < 60s (current Turborepo cache hits)
+
+---
+
+## Prinsip Kunci (jangan dilanggar)
+
+1. Ship dulu, perfect kemudian.
+2. Validasi sebelum bangun — Phase 0 dulu untuk klien nyata sebelum scale.
+3. Industry-agnostic via composition, bukan if-else di block.
+4. Strict TS + Lighthouse > 90 — quality gates non-negotiable.
+5. Recurring revenue dari awal — tawarkan retainer di setiap proposal.
+6. Dokumentasikan keputusan via ADR.
+
+---
+
+*Last sync: feature/pkg-seo merged. Next: `feature/pkg-integrations`.*

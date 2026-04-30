@@ -1,0 +1,10 @@
+/* ────────────────────────────────────────────────────────────────────────────
+ * Convenience preset — single import for apps that want everything wired up.
+ *
+ * Usage in a client app's `globals.css`:
+ *   @import "tailwindcss";
+ *   @import "@webcraft/tailwind-config/preset.css";
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+@import './tokens.css';
+@import './base.css';

@@ -1,0 +1,58 @@
+/* ────────────────────────────────────────────────────────────────────────────
+ * WebCraft design tokens — Tailwind v4 @theme layer
+ *
+ * Per PRD BAB 5.2.3, every brand override happens through 5-7 CSS variables
+ * defined here. Components reference `var(--color-primary)` etc., never hex.
+ * Per-client overrides go in the client's own `globals.css` after this import.
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+@theme {
+  /* ─── Brand colors (default — override per client) ──────────────────── */
+  --color-primary: oklch(0.55 0.22 280);
+  --color-primary-foreground: oklch(0.98 0 0);
+  --color-secondary: oklch(0.96 0.01 280);
+  --color-secondary-foreground: oklch(0.2 0.02 280);
+  --color-accent: oklch(0.7 0.18 50);
+  --color-accent-foreground: oklch(0.98 0 0);
+
+  /* ─── Surface + text ─────────────────────────────────────────────────── */
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.18 0.02 280);
+  --color-muted: oklch(0.96 0.005 280);
+  --color-muted-foreground: oklch(0.5 0.02 280);
+  --color-border: oklch(0.9 0.01 280);
+  --color-input: oklch(0.9 0.01 280);
+  --color-ring: oklch(0.55 0.22 280);
+
+  /* ─── Semantic colors ────────────────────────────────────────────────── */
+  --color-success: oklch(0.7 0.18 145);
+  --color-warning: oklch(0.78 0.16 80);
+  --color-destructive: oklch(0.6 0.22 25);
+  --color-destructive-foreground: oklch(0.98 0 0);
+
+  /* ─── Typography ─────────────────────────────────────────────────────── */
+  --font-heading: 'Playfair Display', ui-serif, Georgia, serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'Fira Code', monospace;
+
+  /* ─── Radius scale ───────────────────────────────────────────────────── */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius: var(--radius-md);
+}
+
+/* Dark-mode token overrides — opt-in via `class="dark"` on <html>. */
+@layer base {
+  .dark {
+    --color-background: oklch(0.15 0.02 280);
+    --color-foreground: oklch(0.95 0.01 280);
+    --color-muted: oklch(0.22 0.02 280);
+    --color-muted-foreground: oklch(0.65 0.02 280);
+    --color-border: oklch(0.28 0.02 280);
+    --color-input: oklch(0.28 0.02 280);
+    --color-secondary: oklch(0.22 0.02 280);
+    --color-secondary-foreground: oklch(0.95 0.01 280);
+  }
+}
