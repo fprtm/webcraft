@@ -1,0 +1,44 @@
+{
+  "name": "@webcraft/blocks",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./hero": "./src/hero/index.ts",
+    "./features": "./src/features/index.ts",
+    "./cta": "./src/cta/index.ts",
+    "./footer": "./src/footer/index.ts",
+    "./contact": "./src/contact/index.ts",
+    "./faq": "./src/faq/index.ts",
+    "./testimonials": "./src/testimonials/index.ts",
+    "./registry": "./src/registry.tsx"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@webcraft/integrations": "*",
+    "@webcraft/types": "*",
+    "@webcraft/ui": "*",
+    "lucide-react": "^0.545.0"
+  },
+  "peerDependencies": {
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "@webcraft/eslint-config": "*",
+    "@webcraft/typescript-config": "*",
+    "eslint": "^9.39.1",
+    "next": "16.2.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "typescript": "5.9.2"
+  }
+}

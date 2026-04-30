@@ -3,6 +3,7 @@
 
 /* Scan workspace UI primitives so Tailwind v4 picks up their classes. */
 @source "../../../packages/ui/src/**/*.{ts,tsx}";
+@source "../../../packages/blocks/src/**/*.{ts,tsx}";
 
 /* Per-client overrides go here. Override only the 5-7 brand variables. */
 :root {

@@ -1,10 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   transpilePackages: [
-    '@webcraft/ui',
+    '@webcraft/blocks',
+    '@webcraft/integrations',
     '@webcraft/seo',
     '@webcraft/types',
-    '@webcraft/integrations',
+    '@webcraft/ui',
   ],
 };
 
