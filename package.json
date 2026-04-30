@@ -12,7 +12,8 @@
     "format:check": "prettier --check \"**/*.{ts,tsx,md,json}\"",
     "check-types": "turbo run check-types",
     "clean": "turbo run clean",
-    "new-client": "bun run scripts/new-client.ts"
+    "new-client": "bun run scripts/new-client.ts",
+    "lighthouse-check": "bun run scripts/lighthouse-check.ts"
   },
   "devDependencies": {
     "@webcraft/presets": "*",

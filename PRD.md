@@ -29,10 +29,10 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - 3 persona representatif: fashion (Mbak Sasa), klinik (Dr. Andi), F&B (Pak Bayu)
 
 ### 4 Industry Preset (buildable)
-- [ ] **`local-service`** — klinik, salon, bengkel, jasa konsultan (preset file + default block sequence)
-- [ ] **`product-showcase`** — fashion, kerajinan, beauty, F&B retail
-- [ ] **`booking-first`** — wedding organizer, fotografer, kursus, coaching
-- [ ] **`catalog-heavy`** — distributor, B2B kecil, properti, dealer
+- [x] **`local-service`** — klinik, salon, bengkel, jasa konsultan ([packages/presets/src/local-service.ts](packages/presets/src/local-service.ts))
+- [x] **`product-showcase`** — fashion, kerajinan, beauty, F&B retail ([packages/presets/src/product-showcase.ts](packages/presets/src/product-showcase.ts))
+- [x] **`booking-first`** — wedding organizer, fotografer, kursus, coaching ([packages/presets/src/booking-first.ts](packages/presets/src/booking-first.ts))
+- [x] **`catalog-heavy`** — distributor, B2B kecil, properti, dealer ([packages/presets/src/catalog-heavy.ts](packages/presets/src/catalog-heavy.ts))
 
 > Status types: `IndustryPreset` union + `INDUSTRY_PRESETS` const sudah ada di `@webcraft/types` (`packages/types/src/preset.ts`). Yang belum: file konfigurasi preset di `packages/presets/`.
 
@@ -61,7 +61,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] `buildSitemap({ site, entries })` — `MetadataRoute.Sitemap`
 - [x] `buildRobots(site)` — allow `/`, disallow `/api`, `/admin` + sitemap reference
 - [x] `buildLlmsTxt({ site, highlights })` — AEO manifest
-- [ ] Wired ke `app/sitemap.ts`, `app/robots.ts`, `app/llms.txt/route.ts` di template-base
+- [x] Wired ke `app/sitemap.ts`, `app/robots.ts`, `app/llms.txt/route.ts` di template-base ([apps/template-base/app/sitemap.ts](apps/template-base/app/sitemap.ts))
 - [ ] `robots.txt` explicitly allow GPTBot/ClaudeBot/PerplexityBot/Google-Extended
 
 #### 3.2.4 Core Web Vitals
@@ -70,7 +70,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 ### 3.3 On-Page SEO
 - [ ] H1/H2/H3 hierarchy enforcement di blocks (linter atau test)
 - [ ] Image SEO: `next/image` with priority untuk hero, AVIF/WebP otomatis, alt mandatory di block API
-- [ ] URL Indonesian slug structure: `/tentang`, `/layanan`, `/produk`, `/galeri`, `/blog`, `/faq`, `/kontak`
+- [x] URL Indonesian slug structure: `/tentang`, `/layanan`, `/produk`, `/galeri`, `/blog`, `/faq`, `/kontak` ([apps/template-base/app](apps/template-base/app))
 
 ### 3.4 Local SEO
 - [x] Schema NAP via `localBusinessSchema` (alamat, koordinat, jam, payment methods)
@@ -97,11 +97,11 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] `SiteConfig` interface lengkap: brand, contact, social, seo, integrations, features, pages ([packages/types/src/site-config.ts](packages/types/src/site-config.ts))
 - [x] `BlockInstance` discriminated union (block + variant + data)
 - [x] `IndustryPreset` enum
-- [ ] Contoh `content/site.config.ts` di template-base (currently no `content/` folder)
+- [x] Contoh `content/site.config.ts` di template-base ([apps/template-base/content/site.config.ts](apps/template-base/content/site.config.ts))
 - [x] Per-page `content/data/*.ts` (services, products, testimonials, faqs, team, stats, gallery) — home shipped at [apps/template-base/content/data/home.ts](apps/template-base/content/data/home.ts)
 
 ### 4.3 CLI Scaffold
-- [ ] `bun new-client` interactive (Plop atau tsx + Inquirer): nama, niche, domain, brand color, WA — auto generate `site.config.ts`
+- [x] `bun new-client` interactive (Plop atau tsx + Inquirer): nama, niche, domain, brand color, WA — auto generate `site.config.ts` ([scripts/new-client.ts](scripts/new-client.ts))
 - [ ] Auto-clone template, auto-create GitHub repo + Vercel link (opsional/manual fallback)
 - [ ] Target < 5 menit dari prompt sampai `bun dev` running
 
