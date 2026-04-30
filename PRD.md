@@ -151,7 +151,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 ### 6.3 Folder Structure
 - [x] `apps/template-base/` (Next.js 16 app)
 - [x] `packages/types`, `packages/ui`, `packages/seo`, `packages/tailwind-config`, `packages/eslint-config`, `packages/typescript-config`
-- [~] `packages/blocks` (universal blocks fully shipped — hero, features, catalog, gallery, testimonials, team, faq, cta, pricing, stats, contact, map, logo-cloud, footer; industry-specific pending)
+- [~] `packages/blocks` (universal blocks fully shipped — hero, features, catalog, gallery, testimonials, team, faq, cta, pricing, stats, contact, map, logo-cloud, footer; industry-specific shipped — booking, before-after, menu, listing)
 - [x] `packages/integrations` (whatsapp/email/analytics — payment deferred)
 - [~] `packages/presets` (local-service shipped; product-showcase / booking-first / catalog-heavy pending)
 - [x] `apps/template-base/content/` (site.config.ts + data/*.ts) ([apps/template-base/content](apps/template-base/content))
@@ -178,10 +178,10 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] **Footer** ×2 — `simple`, `detailed-multi-column` ([packages/blocks/src/footer](packages/blocks/src/footer))
 
 #### Industry-specific blocks (on-demand)
-- [ ] **Booking Widget** — Local Service / Booking-First
-- [ ] **Before-After Slider** — Local Service medical/aesthetic
-- [ ] **Menu** — F&B variant Product Showcase
-- [ ] **Property Listing** — Catalog-Heavy property
+- [x] **Booking Widget** — Local Service / Booking-First ([packages/blocks/src/booking](packages/blocks/src/booking))
+- [x] **Before-After Slider** — Local Service medical/aesthetic ([packages/blocks/src/before-after](packages/blocks/src/before-after))
+- [x] **Menu** — F&B variant Product Showcase ([packages/blocks/src/menu](packages/blocks/src/menu))
+- [x] **Property Listing** — Catalog-Heavy property ([packages/blocks/src/listing](packages/blocks/src/listing))
 - [ ] **Course Curriculum** — Booking-First edukasi
 - [ ] **Treatment List** — Local Service klinik
 - [ ] **Quote Builder** — Catalog-Heavy B2B
