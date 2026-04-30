@@ -1,0 +1,65 @@
+/* ────────────────────────────────────────────────────────────────────────────
+ * Base resets and global element defaults — applied after Tailwind's preflight.
+ * Mobile-first per PRD BAB 5.1 (font >= 16px on body, no horizontal scroll).
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    color: var(--color-foreground);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Touch target minimum 44px — PRD BAB 5.1 */
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
+  /* Respect motion preferences — PRD BAB 5.1 Pilar 4 */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Print: hide noise, keep content */
+  @media print {
+    nav,
+    footer,
+    [data-print-hidden] {
+      display: none !important;
+    }
+  }
+}
