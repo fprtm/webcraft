@@ -157,7 +157,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] `apps/template-base/content/` (site.config.ts + data/*.ts) ([apps/template-base/content](apps/template-base/content))
 - [~] `apps/template-base/app/(marketing)/{tentang,layanan,produk,galeri,blog,faq,kontak}/page.tsx` (home rendered via blocks; sub-pages pending)
 - [~] `apps/template-base/app/api/{contact,booking,og}/route.{ts,tsx}` ([apps/template-base/app/api/contact/route.ts](apps/template-base/app/api/contact/route.ts) shipped; booking/og pending)
-- [ ] `scripts/{new-client,seed-content,deploy-client,lighthouse-check}.ts`
+- [~] `scripts/{new-client,seed-content,deploy-client,lighthouse-check}.ts` ([scripts/new-client.ts](scripts/new-client.ts) shipped; seed-content/deploy-client/lighthouse-check pending)
 
 ### 6.4 Block Library
 
