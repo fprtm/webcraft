@@ -20,6 +20,16 @@ import {
 } from './cta';
 import { FooterDetailedMultiColumn, FooterSimple } from './footer';
 import {
+  GalleryGridUniform,
+  GalleryLightboxCarousel,
+  GalleryMasonry,
+} from './gallery';
+import { LogoCloudGrid, LogoCloudMarquee } from './logo-cloud';
+import { MapEmbedGoogle, MapEmbedWithInfo } from './map';
+import { PricingCards, PricingTable } from './pricing';
+import { StatsBentoStyle, StatsCounterRow } from './stats';
+import { TeamGridPhotos, TeamListDetailed } from './team';
+import {
   ContactFormElevated,
   ContactFormWithInfo,
   ContactInfoOnly,
@@ -65,6 +75,25 @@ const REGISTRY: Record<string, AnyBlockComponent> = {
   'footer:simple': FooterSimple as AnyBlockComponent,
   'footer:detailed-multi-column': FooterDetailedMultiColumn as AnyBlockComponent,
 
+  'gallery:masonry': GalleryMasonry as AnyBlockComponent,
+  'gallery:grid-uniform': GalleryGridUniform as AnyBlockComponent,
+  'gallery:lightbox-carousel': GalleryLightboxCarousel as AnyBlockComponent,
+
+  'stats:counter-row': StatsCounterRow as AnyBlockComponent,
+  'stats:bento-style': StatsBentoStyle as AnyBlockComponent,
+
+  'team:grid-photos': TeamGridPhotos as AnyBlockComponent,
+  'team:list-detailed': TeamListDetailed as AnyBlockComponent,
+
+  'pricing:cards': PricingCards as AnyBlockComponent,
+  'pricing:table': PricingTable as AnyBlockComponent,
+
+  'map:embed-google': MapEmbedGoogle as AnyBlockComponent,
+  'map:embed-with-info': MapEmbedWithInfo as AnyBlockComponent,
+
+  'logo-cloud:grid': LogoCloudGrid as AnyBlockComponent,
+  'logo-cloud:marquee': LogoCloudMarquee as AnyBlockComponent,
+
   'contact:form-with-info': ContactFormWithInfo as AnyBlockComponent,
   'contact:info-only': ContactInfoOnly as AnyBlockComponent,
   'contact:form-elevated': ContactFormElevated as AnyBlockComponent,
@@ -80,6 +109,12 @@ const DEFAULT_VARIANTS: Record<string, string> = {
   hero: 'centered',
   features: 'cards-elevated',
   catalog: 'grid',
+  gallery: 'masonry',
+  stats: 'counter-row',
+  team: 'grid-photos',
+  pricing: 'cards',
+  map: 'embed-with-info',
+  'logo-cloud': 'grid',
   cta: 'banner-simple',
   footer: 'simple',
   contact: 'form-with-info',
