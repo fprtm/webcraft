@@ -7,6 +7,7 @@
     ".": "./src/index.ts",
     "./hero": "./src/hero/index.ts",
     "./features": "./src/features/index.ts",
+    "./catalog": "./src/catalog/index.ts",
     "./cta": "./src/cta/index.ts",
     "./footer": "./src/footer/index.ts",
     "./contact": "./src/contact/index.ts",
