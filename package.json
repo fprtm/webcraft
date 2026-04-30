@@ -13,11 +13,23 @@
     "check-types": "turbo run check-types",
     "clean": "turbo run clean",
     "new-client": "bun run scripts/new-client.ts",
-    "lighthouse-check": "bun run scripts/lighthouse-check.ts"
+    "lighthouse-check": "bun run scripts/lighthouse-check.ts",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "prettier --write",
+      "eslint --max-warnings 0 --fix"
+    ],
+    "*.{md,json,mdx,css}": [
+      "prettier --write"
+    ]
   },
   "devDependencies": {
     "@webcraft/presets": "*",
     "@webcraft/types": "*",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
     "prettier": "^3.7.4",
     "prettier-plugin-tailwindcss": "^0.6.14",
     "turbo": "^2.9.6",
