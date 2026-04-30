@@ -156,7 +156,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [~] `packages/presets` (local-service shipped; product-showcase / booking-first / catalog-heavy pending)
 - [x] `apps/template-base/content/` (site.config.ts + data/*.ts) ([apps/template-base/content](apps/template-base/content))
 - [~] `apps/template-base/app/(marketing)/{tentang,layanan,produk,galeri,blog,faq,kontak}/page.tsx` (home rendered via blocks; sub-pages pending)
-- [~] `apps/template-base/app/api/{contact,booking,og}/route.{ts,tsx}` ([apps/template-base/app/api/contact/route.ts](apps/template-base/app/api/contact/route.ts) shipped; booking/og pending)
+- [x] `apps/template-base/app/api/{contact,booking,og}/route.{ts,tsx}` ([apps/template-base/app/api/contact/route.ts](apps/template-base/app/api/contact/route.ts), [apps/template-base/app/api/booking/route.ts](apps/template-base/app/api/booking/route.ts), [apps/template-base/app/api/og/[slug]/route.tsx](apps/template-base/app/api/og/[slug]/route.tsx))
 - [~] `scripts/{new-client,seed-content,deploy-client,lighthouse-check}.ts` ([scripts/new-client.ts](scripts/new-client.ts) shipped; seed-content/deploy-client/lighthouse-check pending)
 
 ### 6.4 Block Library
@@ -207,7 +207,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] Shadcn UI primitives subset (Button/Card/Input/Dialog/Accordion)
 - [ ] Framer Motion 11+
 - [ ] React Hook Form + Zod
-- [ ] MDX content (`@next/mdx`)
+- [x] MDX content (`@next/mdx`) ([apps/template-base/app/blog](apps/template-base/app/blog), [apps/template-base/lib/blog.ts](apps/template-base/lib/blog.ts))
 - [ ] Sanity (saat 5+ klien)
 - [ ] Supabase (forms, leads)
 - [x] Email: **Nodemailer + Gmail SMTP** (free, dipilih user — bukan Resend per PRD) — `@webcraft/integrations/email`
@@ -280,7 +280,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [ ] `feature/preset-booking-first`
 - [ ] `feature/preset-catalog-heavy`
 - [ ] `feature/contact-form-full` — RHF + Zod + Nodemailer + Fonnte
-- [ ] `feature/blog-mdx` — MDX list/detail/RSS
+- [x] `feature/blog-mdx` — MDX list/detail/RSS
 - [ ] `feature/i18n-id-en` — opsional add-on
 - [ ] `release/v0.3.0`
 
