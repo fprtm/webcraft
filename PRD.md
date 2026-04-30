@@ -75,7 +75,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 ### 3.4 Local SEO
 - [x] Schema NAP via `localBusinessSchema` (alamat, koordinat, jam, payment methods)
 - [x] Footer block dengan NAP konsisten ([packages/blocks/src/footer/detailed-multi-column.tsx](packages/blocks/src/footer/detailed-multi-column.tsx))
-- [ ] Embed Google Maps block (block: map)
+- [x] Embed Google Maps block (block: map) — [packages/blocks/src/map](packages/blocks/src/map)
 - [ ] Onboarding checklist: GBP setup di docs/
 
 ### 3.5 AEO
@@ -151,7 +151,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 ### 6.3 Folder Structure
 - [x] `apps/template-base/` (Next.js 16 app)
 - [x] `packages/types`, `packages/ui`, `packages/seo`, `packages/tailwind-config`, `packages/eslint-config`, `packages/typescript-config`
-- [~] `packages/blocks` (universal blocks shipped; catalog/gallery/team/pricing/stats/map/logo-cloud + industry-specific pending)
+- [~] `packages/blocks` (universal blocks fully shipped — hero, features, catalog, gallery, testimonials, team, faq, cta, pricing, stats, contact, map, logo-cloud, footer; industry-specific pending)
 - [x] `packages/integrations` (whatsapp/email/analytics — payment deferred)
 - [~] `packages/presets` (local-service shipped; product-showcase / booking-first / catalog-heavy pending)
 - [x] `apps/template-base/content/` (site.config.ts + data/*.ts) ([apps/template-base/content](apps/template-base/content))
@@ -165,16 +165,16 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] **Hero** ×4 variants — `centered`, `split-with-cta`, `video-bg`, `minimal` ([packages/blocks/src/hero](packages/blocks/src/hero))
 - [x] **Features** ×3 — `icons-grid`, `alternating-image`, `cards-elevated` ([packages/blocks/src/features](packages/blocks/src/features))
 - [x] **Catalog** ×3 — `grid`, `list-detailed`, `masonry` (universal: products/services/portfolio) ([packages/blocks/src/catalog](packages/blocks/src/catalog))
-- [ ] **Gallery** ×3 — `masonry`, `grid-uniform`, `lightbox-carousel`
+- [x] **Gallery** ×3 — `masonry`, `grid-uniform`, `lightbox-carousel` ([packages/blocks/src/gallery](packages/blocks/src/gallery))
 - [x] **Testimonials** ×3 — `cards-grid`, `carousel`, `single-spotlight` ([packages/blocks/src/testimonials](packages/blocks/src/testimonials))
-- [ ] **Team** ×2 — `grid-photos`, `list-detailed`
+- [x] **Team** ×2 — `grid-photos`, `list-detailed` ([packages/blocks/src/team](packages/blocks/src/team))
 - [x] **FAQ** ×1 — `accordion` (auto-generates FAQPage schema) ([packages/blocks/src/faq](packages/blocks/src/faq))
 - [x] **CTA** ×4 — `banner-simple`, `banner-split`, `wa-floating`, `footer-cta` ([packages/blocks/src/cta](packages/blocks/src/cta))
-- [ ] **Pricing** ×2 — `table`, `cards`
-- [ ] **Stats** ×2 — `counter-row`, `bento-style`
+- [x] **Pricing** ×2 — `table`, `cards` ([packages/blocks/src/pricing](packages/blocks/src/pricing))
+- [x] **Stats** ×2 — `counter-row`, `bento-style` ([packages/blocks/src/stats](packages/blocks/src/stats))
 - [x] **Contact** ×3 — `form-with-info`, `info-only`, `form-elevated` ([packages/blocks/src/contact](packages/blocks/src/contact))
-- [ ] **Map** ×2 — `embed-google`, `embed-with-info`
-- [ ] **Logo Cloud** ×2 — `grid`, `marquee`
+- [x] **Map** ×2 — `embed-google`, `embed-with-info` ([packages/blocks/src/map](packages/blocks/src/map))
+- [x] **Logo Cloud** ×2 — `grid`, `marquee` ([packages/blocks/src/logo-cloud](packages/blocks/src/logo-cloud))
 - [x] **Footer** ×2 — `simple`, `detailed-multi-column` ([packages/blocks/src/footer](packages/blocks/src/footer))
 
 #### Industry-specific blocks (on-demand)
