@@ -7,6 +7,7 @@ export {
   productSchema,
   reviewSchema,
   eventSchema,
+  articleSchema,
 } from './schema';
 export { buildSitemap } from './sitemap';
 export { buildRobots } from './robots';

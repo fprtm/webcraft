@@ -220,3 +220,41 @@ export function eventSchema(
     }),
   };
 }
+
+export interface ArticleSchemaInput {
+  title: string;
+  description?: string;
+  slug: string;
+  datePublished: string;
+  dateModified?: string;
+  authorName?: string;
+  image?: string;
+}
+
+/** Article/BlogPosting schema for blog detail pages. */
+export function articleSchema(
+  site: SiteConfig,
+  article: ArticleSchemaInput,
+): Record<string, unknown> {
+  const url = `${baseUrl(site)}/blog/${article.slug}`;
+  return {
+    '@context': SCHEMA_CONTEXT,
+    '@type': 'BlogPosting',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    headline: article.title,
+    description: article.description,
+    datePublished: article.datePublished,
+    dateModified: article.dateModified ?? article.datePublished,
+    author: {
+      '@type': 'Person',
+      name: article.authorName ?? site.name,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: site.name,
+      logo: { '@type': 'ImageObject', url: `${baseUrl(site)}${site.brand.logoLight}` },
+    },
+    ...(article.image && { image: article.image }),
+    url,
+  };
+}
