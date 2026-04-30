@@ -98,7 +98,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] `BlockInstance` discriminated union (block + variant + data)
 - [x] `IndustryPreset` enum
 - [ ] Contoh `content/site.config.ts` di template-base (currently no `content/` folder)
-- [ ] Per-page `content/data/*.ts` (services, products, testimonials, faqs, team, stats, gallery)
+- [x] Per-page `content/data/*.ts` (services, products, testimonials, faqs, team, stats, gallery) — home shipped at [apps/template-base/content/data/home.ts](apps/template-base/content/data/home.ts)
 
 ### 4.3 CLI Scaffold
 - [ ] `bun new-client` interactive (Plop atau tsx + Inquirer): nama, niche, domain, brand color, WA — auto generate `site.config.ts`
@@ -154,9 +154,9 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [~] `packages/blocks` (universal blocks shipped; catalog/gallery/team/pricing/stats/map/logo-cloud + industry-specific pending)
 - [x] `packages/integrations` (whatsapp/email/analytics — payment deferred)
 - [~] `packages/presets` (local-service shipped; product-showcase / booking-first / catalog-heavy pending)
-- [ ] `apps/template-base/content/` (site.config.ts + data/*.ts)
-- [ ] `apps/template-base/app/(marketing)/{tentang,layanan,produk,galeri,blog,faq,kontak}/page.tsx`
-- [ ] `apps/template-base/app/api/{contact,booking,og}/route.{ts,tsx}`
+- [x] `apps/template-base/content/` (site.config.ts + data/*.ts) ([apps/template-base/content](apps/template-base/content))
+- [~] `apps/template-base/app/(marketing)/{tentang,layanan,produk,galeri,blog,faq,kontak}/page.tsx` (home rendered via blocks; sub-pages pending)
+- [~] `apps/template-base/app/api/{contact,booking,og}/route.{ts,tsx}` ([apps/template-base/app/api/contact/route.ts](apps/template-base/app/api/contact/route.ts) shipped; booking/og pending)
 - [ ] `scripts/{new-client,seed-content,deploy-client,lighthouse-check}.ts`
 
 ### 6.4 Block Library
@@ -194,7 +194,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [ ] `product-showcase.ts` preset
 - [ ] `booking-first.ts` preset
 - [ ] `catalog-heavy.ts` preset
-- [ ] Block registry + config-driven page renderer di template-base
+- [x] Block registry + config-driven page renderer di template-base ([apps/template-base/app/page.tsx](apps/template-base/app/page.tsx))
 
 ### 6.6 SEO + AEO Package
 - [x] `buildMetadata`, schema generators (LocalBusiness/Service/Product/FAQ/Breadcrumb/Review), sitemap, robots, llms.txt — sudah di [packages/seo](packages/seo/)
