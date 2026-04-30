@@ -191,9 +191,9 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 ### 6.5 Industry Preset System
 - [x] Preset interface (`IndustryPresetConfig`: id, name, defaultHomepage, defaultSchemaType, contentTemplates, recommendedPages, requiredData, optionalData, recommendedIntegrations) ([packages/presets/src/types.ts](packages/presets/src/types.ts))
 - [x] `local-service.ts` preset ([packages/presets/src/local-service.ts](packages/presets/src/local-service.ts))
-- [ ] `product-showcase.ts` preset
-- [ ] `booking-first.ts` preset
-- [ ] `catalog-heavy.ts` preset
+- [x] `product-showcase.ts` preset ([packages/presets/src/product-showcase.ts](packages/presets/src/product-showcase.ts))
+- [x] `booking-first.ts` preset ([packages/presets/src/booking-first.ts](packages/presets/src/booking-first.ts))
+- [x] `catalog-heavy.ts` preset ([packages/presets/src/catalog-heavy.ts](packages/presets/src/catalog-heavy.ts))
 - [x] Block registry + config-driven page renderer di template-base ([apps/template-base/app/page.tsx](apps/template-base/app/page.tsx))
 
 ### 6.6 SEO + AEO Package
