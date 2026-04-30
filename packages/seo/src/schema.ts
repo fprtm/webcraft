@@ -167,3 +167,56 @@ export function reviewSchema(
       : undefined,
   };
 }
+
+export interface EventSchemaInput {
+  name: string;
+  description?: string;
+  startDate: string;
+  endDate?: string;
+  /** "OfflineEventAttendanceMode" | "OnlineEventAttendanceMode" | "MixedEventAttendanceMode" */
+  attendanceMode?: 'Offline' | 'Online' | 'Mixed';
+  locationName?: string;
+  locationAddress?: string;
+  url?: string;
+  price?: number;
+  image?: string;
+}
+
+/** Event schema for wedding/course/workshop pages. */
+export function eventSchema(
+  site: SiteConfig,
+  event: EventSchemaInput
+): Record<string, unknown> {
+  return {
+    '@context': SCHEMA_CONTEXT,
+    '@type': 'Event',
+    name: event.name,
+    description: event.description,
+    startDate: event.startDate,
+    ...(event.endDate && { endDate: event.endDate }),
+    eventAttendanceMode: `https://schema.org/${event.attendanceMode ?? 'Offline'}EventAttendanceMode`,
+    eventStatus: 'https://schema.org/EventScheduled',
+    organizer: {
+      '@type': 'Organization',
+      name: site.name,
+      url: baseUrl(site),
+    },
+    ...(event.locationName && {
+      location: {
+        '@type': 'Place',
+        name: event.locationName,
+        address: event.locationAddress ?? `${site.contact.address}, ${site.contact.city}`,
+      },
+    }),
+    ...(event.image && { image: event.image }),
+    ...(event.url && { url: event.url }),
+    ...(typeof event.price === 'number' && {
+      offers: {
+        '@type': 'Offer',
+        price: event.price,
+        priceCurrency: 'IDR',
+        availability: 'https://schema.org/InStock',
+      },
+    }),
+  };
+}

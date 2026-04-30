@@ -4,7 +4,17 @@ export * from './features';
 export * from './catalog';
 export * from './cta';
 export * from './footer';
+export * from './gallery';
+export * from './logo-cloud';
+export * from './map';
+export * from './pricing';
+export * from './stats';
+export * from './team';
 export * from './contact';
+export * from './booking';
+export * from './before-after';
+export * from './menu';
+export * from './listing';
 export * from './faq';
 export * from './testimonials';
 export {

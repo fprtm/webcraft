@@ -1,6 +1,6 @@
 {
   "name": "@webcraft/blocks",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -10,7 +10,17 @@
     "./catalog": "./src/catalog/index.ts",
     "./cta": "./src/cta/index.ts",
     "./footer": "./src/footer/index.ts",
+    "./gallery": "./src/gallery/index.ts",
+    "./logo-cloud": "./src/logo-cloud/index.tsx",
+    "./map": "./src/map/index.tsx",
+    "./pricing": "./src/pricing/index.ts",
+    "./stats": "./src/stats/index.ts",
+    "./team": "./src/team/index.ts",
     "./contact": "./src/contact/index.ts",
+    "./booking": "./src/booking/index.ts",
+    "./before-after": "./src/before-after/index.ts",
+    "./menu": "./src/menu/index.ts",
+    "./listing": "./src/listing/index.ts",
     "./faq": "./src/faq/index.ts",
     "./testimonials": "./src/testimonials/index.ts",
     "./registry": "./src/registry.tsx"
