@@ -74,14 +74,14 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 
 ### 3.4 Local SEO
 - [x] Schema NAP via `localBusinessSchema` (alamat, koordinat, jam, payment methods)
-- [ ] Footer block dengan NAP konsisten (block: footer)
+- [x] Footer block dengan NAP konsisten ([packages/blocks/src/footer/detailed-multi-column.tsx](packages/blocks/src/footer/detailed-multi-column.tsx))
 - [ ] Embed Google Maps block (block: map)
 - [ ] Onboarding checklist: GBP setup di docs/
 
 ### 3.5 AEO
 - [x] `llms.txt` generator
 - [x] FAQ schema generator (siap dipakai blok FAQ)
-- [ ] Q&A pattern templates di blok FAQ + content templates per preset
+- [~] Q&A pattern templates di blok FAQ shipped via `accordion` variant; content templates per preset masih pending
 - [ ] Author/expertise signals untuk YMYL niche (Person + EducationalOccupationalCredential schema)
 
 ---
@@ -151,7 +151,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 ### 6.3 Folder Structure
 - [x] `apps/template-base/` (Next.js 16 app)
 - [x] `packages/types`, `packages/ui`, `packages/seo`, `packages/tailwind-config`, `packages/eslint-config`, `packages/typescript-config`
-- [ ] `packages/blocks` (the block library)
+- [~] `packages/blocks` (universal blocks shipped; catalog/gallery/team/pricing/stats/map/logo-cloud + industry-specific pending)
 - [x] `packages/integrations` (whatsapp/email/analytics — payment deferred)
 - [ ] `packages/presets` (4 industry presets)
 - [ ] `apps/template-base/content/` (site.config.ts + data/*.ts)
@@ -162,20 +162,20 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 ### 6.4 Block Library
 
 #### Universal blocks
-- [ ] **Hero** ×4 variants — `centered`, `split-with-cta`, `video-bg`, `minimal`
-- [ ] **Features** ×3 — `icons-grid`, `alternating-image`, `cards-elevated`
+- [x] **Hero** ×4 variants — `centered`, `split-with-cta`, `video-bg`, `minimal` ([packages/blocks/src/hero](packages/blocks/src/hero))
+- [x] **Features** ×3 — `icons-grid`, `alternating-image`, `cards-elevated` ([packages/blocks/src/features](packages/blocks/src/features))
 - [ ] **Catalog** ×3 — `grid`, `list-detailed`, `masonry` (universal: products/services/portfolio)
 - [ ] **Gallery** ×3 — `masonry`, `grid-uniform`, `lightbox-carousel`
-- [ ] **Testimonials** ×3 — `cards-grid`, `carousel`, `single-spotlight`
+- [x] **Testimonials** ×3 — `cards-grid`, `carousel`, `single-spotlight` ([packages/blocks/src/testimonials](packages/blocks/src/testimonials))
 - [ ] **Team** ×2 — `grid-photos`, `list-detailed`
-- [ ] **FAQ** ×1 — `accordion` (auto-generates FAQPage schema)
-- [ ] **CTA** ×4 — `banner-simple`, `banner-split`, `wa-floating`, `footer-cta`
+- [x] **FAQ** ×1 — `accordion` (auto-generates FAQPage schema) ([packages/blocks/src/faq](packages/blocks/src/faq))
+- [x] **CTA** ×4 — `banner-simple`, `banner-split`, `wa-floating`, `footer-cta` ([packages/blocks/src/cta](packages/blocks/src/cta))
 - [ ] **Pricing** ×2 — `table`, `cards`
 - [ ] **Stats** ×2 — `counter-row`, `bento-style`
-- [ ] **Contact** ×3 — `form-with-info`, `info-only`, `form-elevated`
+- [x] **Contact** ×3 — `form-with-info`, `info-only`, `form-elevated` ([packages/blocks/src/contact](packages/blocks/src/contact))
 - [ ] **Map** ×2 — `embed-google`, `embed-with-info`
 - [ ] **Logo Cloud** ×2 — `grid`, `marquee`
-- [ ] **Footer** ×2 — `simple`, `detailed-multi-column`
+- [x] **Footer** ×2 — `simple`, `detailed-multi-column` ([packages/blocks/src/footer](packages/blocks/src/footer))
 
 #### Industry-specific blocks (on-demand)
 - [ ] **Booking Widget** — Local Service / Booking-First
