@@ -34,6 +34,9 @@ export const config = [
       ...pluginReactHooks.configs.recommended.rules,
       // React scope no longer necessary with new JSX transform.
       "react/react-in-jsx-scope": "off",
+      // TypeScript provides full prop validation; the runtime PropTypes
+      // check is redundant and flags false positives on forwardRef.
+      "react/prop-types": "off",
     },
   },
 ];

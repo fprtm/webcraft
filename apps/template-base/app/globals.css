@@ -1,6 +1,9 @@
 @import 'tailwindcss';
 @import '@webcraft/tailwind-config/preset.css';
 
+/* Scan workspace UI primitives so Tailwind v4 picks up their classes. */
+@source "../../../packages/ui/src/**/*.{ts,tsx}";
+
 /* Per-client overrides go here. Override only the 5-7 brand variables. */
 :root {
   /* Example: --color-primary: oklch(0.6 0.2 25); */
