@@ -153,7 +153,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] `packages/types`, `packages/ui`, `packages/seo`, `packages/tailwind-config`, `packages/eslint-config`, `packages/typescript-config`
 - [~] `packages/blocks` (universal blocks shipped; catalog/gallery/team/pricing/stats/map/logo-cloud + industry-specific pending)
 - [x] `packages/integrations` (whatsapp/email/analytics — payment deferred)
-- [ ] `packages/presets` (4 industry presets)
+- [~] `packages/presets` (local-service shipped; product-showcase / booking-first / catalog-heavy pending)
 - [ ] `apps/template-base/content/` (site.config.ts + data/*.ts)
 - [ ] `apps/template-base/app/(marketing)/{tentang,layanan,produk,galeri,blog,faq,kontak}/page.tsx`
 - [ ] `apps/template-base/app/api/{contact,booking,og}/route.{ts,tsx}`
@@ -189,8 +189,8 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 > All variant types already declared in [packages/types/src/blocks.ts](packages/types/src/blocks.ts) (HeroVariant×4, FeaturesVariant×3, CatalogVariant×3, dst). Implementasinya = belum.
 
 ### 6.5 Industry Preset System
-- [ ] Preset interface (`IndustryPresetConfig`: id, name, defaultHomepage, defaultSchemaType, contentTemplates, recommendedPages, requiredData, optionalData, recommendedIntegrations)
-- [ ] `local-service.ts` preset
+- [x] Preset interface (`IndustryPresetConfig`: id, name, defaultHomepage, defaultSchemaType, contentTemplates, recommendedPages, requiredData, optionalData, recommendedIntegrations) ([packages/presets/src/types.ts](packages/presets/src/types.ts))
+- [x] `local-service.ts` preset ([packages/presets/src/local-service.ts](packages/presets/src/local-service.ts))
 - [ ] `product-showcase.ts` preset
 - [ ] `booking-first.ts` preset
 - [ ] `catalog-heavy.ts` preset
