@@ -1,6 +1,16 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "ui": "tui",
+  "globalEnv": [
+    "FONNTE_TOKEN",
+    "GMAIL_USER",
+    "GMAIL_APP_PASSWORD",
+    "EMAIL_FROM",
+    "EMAIL_TO",
+    "NEXT_PUBLIC_GA_MEASUREMENT_ID",
+    "NEXT_PUBLIC_GTM_CONTAINER_ID",
+    "NEXT_PUBLIC_META_PIXEL_ID"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
