@@ -17,6 +17,10 @@
     "./stats": "./src/stats/index.ts",
     "./team": "./src/team/index.ts",
     "./contact": "./src/contact/index.ts",
+    "./booking": "./src/booking/index.ts",
+    "./before-after": "./src/before-after/index.ts",
+    "./menu": "./src/menu/index.ts",
+    "./listing": "./src/listing/index.ts",
     "./faq": "./src/faq/index.ts",
     "./testimonials": "./src/testimonials/index.ts",
     "./registry": "./src/registry.tsx"
