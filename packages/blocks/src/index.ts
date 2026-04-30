@@ -1,6 +1,7 @@
 export * from './shared';
 export * from './hero';
 export * from './features';
+export * from './catalog';
 export * from './cta';
 export * from './footer';
 export * from './contact';

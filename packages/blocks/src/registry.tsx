@@ -11,6 +11,7 @@ import {
   FeaturesCardsElevated,
   FeaturesIconsGrid,
 } from './features';
+import { CatalogGrid, CatalogListDetailed, CatalogMasonry } from './catalog';
 import {
   CtaBannerSimple,
   CtaBannerSplit,
@@ -52,6 +53,10 @@ const REGISTRY: Record<string, AnyBlockComponent> = {
   'features:alternating-image': FeaturesAlternatingImage as AnyBlockComponent,
   'features:cards-elevated': FeaturesCardsElevated as AnyBlockComponent,
 
+  'catalog:grid': CatalogGrid as AnyBlockComponent,
+  'catalog:list-detailed': CatalogListDetailed as AnyBlockComponent,
+  'catalog:masonry': CatalogMasonry as AnyBlockComponent,
+
   'cta:banner-simple': CtaBannerSimple as AnyBlockComponent,
   'cta:banner-split': CtaBannerSplit as AnyBlockComponent,
   'cta:wa-floating': CtaWaFloating as AnyBlockComponent,
@@ -74,6 +79,7 @@ const REGISTRY: Record<string, AnyBlockComponent> = {
 const DEFAULT_VARIANTS: Record<string, string> = {
   hero: 'centered',
   features: 'cards-elevated',
+  catalog: 'grid',
   cta: 'banner-simple',
   footer: 'simple',
   contact: 'form-with-info',
