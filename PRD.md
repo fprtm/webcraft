@@ -46,7 +46,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] `buildMetadata({ site, page })` — title/description/OG/Twitter/canonical/robots/locale ([packages/seo/src/metadata.ts](packages/seo/src/metadata.ts))
 - [x] `metadataBase` + `alternates.canonical`
 - [x] OG image (1200×630), Twitter `summary_large_image`
-- [ ] Dynamic per-page OG image generator (`app/api/og/[slug]/route.tsx`)
+- [x] Dynamic per-page OG image generator (`app/api/og/[slug]/route.tsx`) ([apps/template-base/app/api/og/[slug]/route.tsx](apps/template-base/app/api/og/[slug]/route.tsx))
 
 #### 3.2.2 Structured Data (JSON-LD)
 - [x] `localBusinessSchema` (auto-adapts ke `site.seo.schemaType`: LocalBusiness/MedicalBusiness/ProfessionalService/Restaurant/Store/HealthAndBeautyBusiness/dll)
@@ -55,17 +55,17 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] `serviceSchema`
 - [x] `productSchema` (dengan availability)
 - [x] `reviewSchema` (Review + AggregateRating)
-- [ ] `eventSchema` (opsional untuk wedding/course/workshop)
+- [x] `eventSchema` (opsional untuk wedding/course/workshop) ([packages/seo/src/schema.ts](packages/seo/src/schema.ts))
 
 #### 3.2.3 Sitemap & Robots
 - [x] `buildSitemap({ site, entries })` — `MetadataRoute.Sitemap`
 - [x] `buildRobots(site)` — allow `/`, disallow `/api`, `/admin` + sitemap reference
 - [x] `buildLlmsTxt({ site, highlights })` — AEO manifest
 - [x] Wired ke `app/sitemap.ts`, `app/robots.ts`, `app/llms.txt/route.ts` di template-base ([apps/template-base/app/sitemap.ts](apps/template-base/app/sitemap.ts))
-- [ ] `robots.txt` explicitly allow GPTBot/ClaudeBot/PerplexityBot/Google-Extended
+- [x] `robots.txt` explicitly allow GPTBot/ClaudeBot/PerplexityBot/Google-Extended ([packages/seo/src/robots.ts](packages/seo/src/robots.ts))
 
 #### 3.2.4 Core Web Vitals
-- [ ] Lighthouse CI di `scripts/lighthouse-check.ts` (gates: LCP<2s, INP<200ms, CLS<0.1, FCP<1.5s, TTFB<600ms)
+- [x] Lighthouse CI di `scripts/lighthouse-check.ts` (gates: LCP<2s, INP<200ms, CLS<0.1, FCP<1.5s, TTFB<600ms) ([scripts/lighthouse-check.ts](scripts/lighthouse-check.ts))
 
 ### 3.3 On-Page SEO
 - [ ] H1/H2/H3 hierarchy enforcement di blocks (linter atau test)
