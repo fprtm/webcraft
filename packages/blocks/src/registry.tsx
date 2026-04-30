@@ -1,0 +1,131 @@
+import type { ComponentType } from 'react';
+import type { BlockInstance, SiteConfig } from '@webcraft/types';
+import {
+  HeroCentered,
+  HeroMinimal,
+  HeroSplitWithCta,
+  HeroVideoBg,
+} from './hero';
+import {
+  FeaturesAlternatingImage,
+  FeaturesCardsElevated,
+  FeaturesIconsGrid,
+} from './features';
+import {
+  CtaBannerSimple,
+  CtaBannerSplit,
+  CtaFooterCta,
+  CtaWaFloating,
+} from './cta';
+import { FooterDetailedMultiColumn, FooterSimple } from './footer';
+import {
+  ContactFormElevated,
+  ContactFormWithInfo,
+  ContactInfoOnly,
+} from './contact';
+import { FaqAccordion } from './faq';
+import {
+  TestimonialsCardsGrid,
+  TestimonialsCarousel,
+  TestimonialsSingleSpotlight,
+} from './testimonials';
+import type { BlockComponentProps } from './shared';
+
+/**
+ * Registry: `block:variant` → component.
+ *
+ * Variant defaults are configured in `DEFAULT_VARIANTS` so a config can
+ * leave `variant` undefined and still resolve.
+ *
+ * Adding a new variant later: register it here AND extend the union in
+ * `@webcraft/types`. TypeScript will catch any drift.
+ */
+type AnyBlockComponent = ComponentType<BlockComponentProps<unknown>>;
+
+const REGISTRY: Record<string, AnyBlockComponent> = {
+  'hero:centered': HeroCentered as AnyBlockComponent,
+  'hero:split-with-cta': HeroSplitWithCta as AnyBlockComponent,
+  'hero:video-bg': HeroVideoBg as AnyBlockComponent,
+  'hero:minimal': HeroMinimal as AnyBlockComponent,
+
+  'features:icons-grid': FeaturesIconsGrid as AnyBlockComponent,
+  'features:alternating-image': FeaturesAlternatingImage as AnyBlockComponent,
+  'features:cards-elevated': FeaturesCardsElevated as AnyBlockComponent,
+
+  'cta:banner-simple': CtaBannerSimple as AnyBlockComponent,
+  'cta:banner-split': CtaBannerSplit as AnyBlockComponent,
+  'cta:wa-floating': CtaWaFloating as AnyBlockComponent,
+  'cta:footer-cta': CtaFooterCta as AnyBlockComponent,
+
+  'footer:simple': FooterSimple as AnyBlockComponent,
+  'footer:detailed-multi-column': FooterDetailedMultiColumn as AnyBlockComponent,
+
+  'contact:form-with-info': ContactFormWithInfo as AnyBlockComponent,
+  'contact:info-only': ContactInfoOnly as AnyBlockComponent,
+  'contact:form-elevated': ContactFormElevated as AnyBlockComponent,
+
+  'faq:accordion': FaqAccordion as AnyBlockComponent,
+
+  'testimonials:cards-grid': TestimonialsCardsGrid as AnyBlockComponent,
+  'testimonials:carousel': TestimonialsCarousel as AnyBlockComponent,
+  'testimonials:single-spotlight': TestimonialsSingleSpotlight as AnyBlockComponent,
+};
+
+const DEFAULT_VARIANTS: Record<string, string> = {
+  hero: 'centered',
+  features: 'cards-elevated',
+  cta: 'banner-simple',
+  footer: 'simple',
+  contact: 'form-with-info',
+  faq: 'accordion',
+  testimonials: 'cards-grid',
+};
+
+export interface RenderBlockProps {
+  instance: BlockInstance;
+  site: SiteConfig;
+  /** Resolved data payload — caller looks it up via `instance.data` key. */
+  data?: unknown;
+}
+
+export function RenderBlock({ instance, site, data }: RenderBlockProps) {
+  const variant = instance.variant ?? DEFAULT_VARIANTS[instance.block];
+  const key = `${instance.block}:${variant}`;
+  const Component = REGISTRY[key];
+  if (!Component) {
+    if (process.env.NODE_ENV !== 'production') {
+      console.warn(`[blocks] no component registered for "${key}"`);
+    }
+    return null;
+  }
+  return <Component site={site} data={data} />;
+}
+
+export interface RenderBlocksProps {
+  instances: BlockInstance[];
+  site: SiteConfig;
+  /**
+   * Map from `instance.data` key (e.g. "services") to the actual payload
+   * object the block expects. Pages assemble this once, the renderer
+   * just looks each value up.
+   */
+  dataMap?: Record<string, unknown>;
+}
+
+export function RenderBlocks({ instances, site, dataMap }: RenderBlocksProps) {
+  return (
+    <>
+      {instances.map((instance, idx) => {
+        const data = instance.data ? dataMap?.[instance.data] : undefined;
+        return (
+          <RenderBlock
+            key={`${instance.block}-${instance.variant ?? 'default'}-${idx}`}
+            instance={instance}
+            site={site}
+            data={data}
+          />
+        );
+      })}
+    </>
+  );
+}
