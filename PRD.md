@@ -164,7 +164,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 #### Universal blocks
 - [x] **Hero** ×4 variants — `centered`, `split-with-cta`, `video-bg`, `minimal` ([packages/blocks/src/hero](packages/blocks/src/hero))
 - [x] **Features** ×3 — `icons-grid`, `alternating-image`, `cards-elevated` ([packages/blocks/src/features](packages/blocks/src/features))
-- [ ] **Catalog** ×3 — `grid`, `list-detailed`, `masonry` (universal: products/services/portfolio)
+- [x] **Catalog** ×3 — `grid`, `list-detailed`, `masonry` (universal: products/services/portfolio) ([packages/blocks/src/catalog](packages/blocks/src/catalog))
 - [ ] **Gallery** ×3 — `masonry`, `grid-uniform`, `lightbox-carousel`
 - [x] **Testimonials** ×3 — `cards-grid`, `carousel`, `single-spotlight` ([packages/blocks/src/testimonials](packages/blocks/src/testimonials))
 - [ ] **Team** ×2 — `grid-photos`, `list-detailed`
