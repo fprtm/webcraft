@@ -1,0 +1,31 @@
+{
+  "name": "@webcraft/seo",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./metadata": "./src/metadata.ts",
+    "./schema": "./src/schema.ts",
+    "./sitemap": "./src/sitemap.ts",
+    "./robots": "./src/robots.ts",
+    "./llms": "./src/llms.ts"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@webcraft/types": "*"
+  },
+  "peerDependencies": {
+    "next": "^16.0.0"
+  },
+  "devDependencies": {
+    "@webcraft/eslint-config": "*",
+    "@webcraft/typescript-config": "*",
+    "eslint": "^9.39.1",
+    "next": "16.2.0",
+    "typescript": "5.9.2"
+  }
+}
