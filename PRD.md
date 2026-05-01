@@ -25,10 +25,12 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 ## BAB 2 — Target Segment & Industry Adaptability
 
 ### Definisi & Persona (referensi)
+
 - Target: UMKM omzet 100jt–5M/tahun, decision maker = owner, sudah aktif digital, mindset investment
 - 3 persona representatif: fashion (Mbak Sasa), klinik (Dr. Andi), F&B (Pak Bayu)
 
 ### 4 Industry Preset (buildable)
+
 - [x] **`local-service`** — klinik, salon, bengkel, jasa konsultan ([packages/presets/src/local-service.ts](packages/presets/src/local-service.ts))
 - [x] **`product-showcase`** — fashion, kerajinan, beauty, F&B retail ([packages/presets/src/product-showcase.ts](packages/presets/src/product-showcase.ts))
 - [x] **`booking-first`** — wedding organizer, fotografer, kursus, coaching ([packages/presets/src/booking-first.ts](packages/presets/src/booking-first.ts))
@@ -43,12 +45,14 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 ### 3.2 Technical SEO
 
 #### 3.2.1 Metadata
+
 - [x] `buildMetadata({ site, page })` — title/description/OG/Twitter/canonical/robots/locale ([packages/seo/src/metadata.ts](packages/seo/src/metadata.ts))
 - [x] `metadataBase` + `alternates.canonical`
 - [x] OG image (1200×630), Twitter `summary_large_image`
 - [x] Dynamic per-page OG image generator (`app/api/og/[slug]/route.tsx`) ([apps/template-base/app/api/og/[slug]/route.tsx](apps/template-base/app/api/og/[slug]/route.tsx))
 
 #### 3.2.2 Structured Data (JSON-LD)
+
 - [x] `localBusinessSchema` (auto-adapts ke `site.seo.schemaType`: LocalBusiness/MedicalBusiness/ProfessionalService/Restaurant/Store/HealthAndBeautyBusiness/dll)
 - [x] `breadcrumbSchema` (BreadcrumbList)
 - [x] `faqSchema` (FAQPage — kunci AEO)
@@ -58,6 +62,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] `eventSchema` (opsional untuk wedding/course/workshop) ([packages/seo/src/schema.ts](packages/seo/src/schema.ts))
 
 #### 3.2.3 Sitemap & Robots
+
 - [x] `buildSitemap({ site, entries })` — `MetadataRoute.Sitemap`
 - [x] `buildRobots(site)` — allow `/`, disallow `/api`, `/admin` + sitemap reference
 - [x] `buildLlmsTxt({ site, highlights })` — AEO manifest
@@ -65,20 +70,24 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] `robots.txt` explicitly allow GPTBot/ClaudeBot/PerplexityBot/Google-Extended ([packages/seo/src/robots.ts](packages/seo/src/robots.ts))
 
 #### 3.2.4 Core Web Vitals
+
 - [x] Lighthouse CI di `scripts/lighthouse-check.ts` (gates: LCP<2s, INP<200ms, CLS<0.1, FCP<1.5s, TTFB<600ms) ([scripts/lighthouse-check.ts](scripts/lighthouse-check.ts))
 
 ### 3.3 On-Page SEO
+
 - [ ] H1/H2/H3 hierarchy enforcement di blocks (linter atau test)
 - [ ] Image SEO: `next/image` with priority untuk hero, AVIF/WebP otomatis, alt mandatory di block API
 - [x] URL Indonesian slug structure: `/tentang`, `/layanan`, `/produk`, `/galeri`, `/blog`, `/faq`, `/kontak` ([apps/template-base/app](apps/template-base/app))
 
 ### 3.4 Local SEO
+
 - [x] Schema NAP via `localBusinessSchema` (alamat, koordinat, jam, payment methods)
 - [x] Footer block dengan NAP konsisten ([packages/blocks/src/footer/detailed-multi-column.tsx](packages/blocks/src/footer/detailed-multi-column.tsx))
 - [x] Embed Google Maps block (block: map) — [packages/blocks/src/map](packages/blocks/src/map)
 - [ ] Onboarding checklist: GBP setup di docs/
 
 ### 3.5 AEO
+
 - [x] `llms.txt` generator
 - [x] FAQ schema generator (siap dipakai blok FAQ)
 - [~] Q&A pattern templates di blok FAQ shipped via `accordion` variant; content templates per preset masih pending
@@ -89,11 +98,13 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 ## BAB 4 — Developer Experience
 
 ### 4.1 Prinsip DX
+
 - [x] Strict TypeScript, NodeNext + Bundler module resolution (per package)
 - [x] Hot reload Next.js 16 default
 - [x] Format on save via `.vscode/settings.json`
 
 ### 4.2 Single Config (`site.config.ts`)
+
 - [x] `SiteConfig` interface lengkap: brand, contact, social, seo, integrations, features, pages ([packages/types/src/site-config.ts](packages/types/src/site-config.ts))
 - [x] `BlockInstance` discriminated union (block + variant + data)
 - [x] `IndustryPreset` enum
@@ -101,25 +112,29 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] Per-page `content/data/*.ts` (services, products, testimonials, faqs, team, stats, gallery) — home shipped at [apps/template-base/content/data/home.ts](apps/template-base/content/data/home.ts)
 
 ### 4.3 CLI Scaffold
+
 - [x] `bun new-client` interactive (Plop atau tsx + Inquirer): nama, niche, domain, brand color, WA — auto generate `site.config.ts` ([scripts/new-client.ts](scripts/new-client.ts))
 - [ ] Auto-clone template, auto-create GitHub repo + Vercel link (opsional/manual fallback)
 - [ ] Target < 5 menit dari prompt sampai `bun dev` running
 
 ### 4.5 TypeScript Config
+
 - [x] `strict: true`
 - [x] `noUncheckedIndexedAccess: true`
 - [ ] `exactOptionalPropertyTypes: true`
 - [x] `paths` alias via workspace packages (`@webcraft/*`)
 
 ### 4.6 Tooling
+
 - [x] ESLint flat config (`@webcraft/eslint-config` base + next + react-internal)
 - [x] Prettier + `prettier-plugin-tailwindcss`
 - [x] VS Code workspace settings
-- [ ] Husky + lint-staged pre-commit (eslint + prettier + tsc)
+- [x] Husky + lint-staged pre-commit (eslint + prettier + tsc) ([.husky/pre-commit](.husky/pre-commit))
 - [ ] Plop / Turbo gen scaffold (`bun gen block`, `bun gen page`)
 - [ ] Vitest untuk utilities + block snapshots
 
 ### 4.7 Naming Convention
+
 - [x] Documented (PRD BAB 4.7) — TBD enforcement via lint rule
 
 ---
@@ -127,6 +142,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 ## BAB 5 — Premium Standards
 
 ### 5.1 Lima Pilar
+
 - [ ] **Pilar 1 — Identitas kuat**: brand color/font/logo override per klien (mekanisme via tokens.css ✓, contoh klien belum)
 - [ ] **Pilar 2 — Visual Hierarchy**: hero block harus jawab "ini bisnis apa / untuk saya / next action" dalam 5 detik
 - [ ] **Pilar 3 — Anti-Monoton**: color rhythm, layout alternation, spacing variation enforced di preset block sequences
@@ -134,6 +150,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] **Pilar 5 — Mobile-First**: touch-action manipulation, body 16px min, no horizontal scroll, prefers-reduced-motion ([packages/tailwind-config/src/base.css](packages/tailwind-config/src/base.css))
 
 ### 5.2 Design System
+
 - [x] Typography scale (display/H1/H2/H3/body/caption) — Tailwind v4 `@theme` ([packages/tailwind-config/src/tokens.css](packages/tailwind-config/src/tokens.css))
 - [x] Spacing system (Tailwind 8px scale default)
 - [x] Color system via CSS variables (oklch): primary, primary-foreground, secondary, accent, muted, foreground, border, ring, success, warning, destructive
@@ -145,23 +162,26 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 ## BAB 6 — Block-Based Composable Architecture
 
 ### 6.2 Repo Strategy
+
 - [x] Fork-per-client (monorepo template, no multi-tenant)
 - [x] Bun workspaces + Turborepo
 
 ### 6.3 Folder Structure
+
 - [x] `apps/template-base/` (Next.js 16 app)
 - [x] `packages/types`, `packages/ui`, `packages/seo`, `packages/tailwind-config`, `packages/eslint-config`, `packages/typescript-config`
-- [~] `packages/blocks` (universal blocks fully shipped — hero, features, catalog, gallery, testimonials, team, faq, cta, pricing, stats, contact, map, logo-cloud, footer; industry-specific shipped — booking, before-after, menu, listing)
+- [x] `packages/blocks` (universal blocks fully shipped — hero, features, catalog, gallery, testimonials, team, faq, cta, pricing, stats, contact, map, logo-cloud, footer; industry-specific shipped — booking, before-after, menu, listing)
 - [x] `packages/integrations` (whatsapp/email/analytics — payment deferred)
-- [~] `packages/presets` (local-service shipped; product-showcase / booking-first / catalog-heavy pending)
-- [x] `apps/template-base/content/` (site.config.ts + data/*.ts) ([apps/template-base/content](apps/template-base/content))
-- [~] `apps/template-base/app/(marketing)/{tentang,layanan,produk,galeri,blog,faq,kontak}/page.tsx` (home rendered via blocks; sub-pages pending)
+- [x] `packages/presets` (local-service, product-showcase, booking-first, catalog-heavy)
+- [x] `apps/template-base/content/` (site.config.ts + data/\*.ts) ([apps/template-base/content](apps/template-base/content))
+- [x] `apps/template-base/app/{tentang,layanan,produk,galeri,blog,faq,kontak}/page.tsx` ([apps/template-base/app](apps/template-base/app))
 - [x] `apps/template-base/app/api/{contact,booking,og}/route.{ts,tsx}` ([apps/template-base/app/api/contact/route.ts](apps/template-base/app/api/contact/route.ts), [apps/template-base/app/api/booking/route.ts](apps/template-base/app/api/booking/route.ts), [apps/template-base/app/api/og/[slug]/route.tsx](apps/template-base/app/api/og/[slug]/route.tsx))
-- [~] `scripts/{new-client,seed-content,deploy-client,lighthouse-check}.ts` ([scripts/new-client.ts](scripts/new-client.ts) shipped; seed-content/deploy-client/lighthouse-check pending)
+- [~] `scripts/{new-client,seed-content,deploy-client,lighthouse-check}.ts` ([scripts/new-client.ts](scripts/new-client.ts), [scripts/lighthouse-check.ts](scripts/lighthouse-check.ts) shipped; seed-content/deploy-client pending)
 
 ### 6.4 Block Library
 
 #### Universal blocks
+
 - [x] **Hero** ×4 variants — `centered`, `split-with-cta`, `video-bg`, `minimal` ([packages/blocks/src/hero](packages/blocks/src/hero))
 - [x] **Features** ×3 — `icons-grid`, `alternating-image`, `cards-elevated` ([packages/blocks/src/features](packages/blocks/src/features))
 - [x] **Catalog** ×3 — `grid`, `list-detailed`, `masonry` (universal: products/services/portfolio) ([packages/blocks/src/catalog](packages/blocks/src/catalog))
@@ -178,6 +198,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] **Footer** ×2 — `simple`, `detailed-multi-column` ([packages/blocks/src/footer](packages/blocks/src/footer))
 
 #### Industry-specific blocks (on-demand)
+
 - [x] **Booking Widget** — Local Service / Booking-First ([packages/blocks/src/booking](packages/blocks/src/booking))
 - [x] **Before-After Slider** — Local Service medical/aesthetic ([packages/blocks/src/before-after](packages/blocks/src/before-after))
 - [x] **Menu** — F&B variant Product Showcase ([packages/blocks/src/menu](packages/blocks/src/menu))
@@ -189,6 +210,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 > All variant types already declared in [packages/types/src/blocks.ts](packages/types/src/blocks.ts) (HeroVariant×4, FeaturesVariant×3, CatalogVariant×3, dst). Implementasinya = belum.
 
 ### 6.5 Industry Preset System
+
 - [x] Preset interface (`IndustryPresetConfig`: id, name, defaultHomepage, defaultSchemaType, contentTemplates, recommendedPages, requiredData, optionalData, recommendedIntegrations) ([packages/presets/src/types.ts](packages/presets/src/types.ts))
 - [x] `local-service.ts` preset ([packages/presets/src/local-service.ts](packages/presets/src/local-service.ts))
 - [x] `product-showcase.ts` preset ([packages/presets/src/product-showcase.ts](packages/presets/src/product-showcase.ts))
@@ -197,10 +219,12 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] Block registry + config-driven page renderer di template-base ([apps/template-base/app/page.tsx](apps/template-base/app/page.tsx))
 
 ### 6.6 SEO + AEO Package
+
 - [x] `buildMetadata`, schema generators (LocalBusiness/Service/Product/FAQ/Breadcrumb/Review), sitemap, robots, llms.txt — sudah di [packages/seo](packages/seo/)
 - [ ] React JSX components per schema (`<LocalBusinessJsonLd>`, `<FaqPageJsonLd>`, dst) — opsional, current API plain object enough
 
 ### 6.7 Stack Detail
+
 - [x] Next.js 16 (PRD says 15, kita pakai 16 yang lebih baru)
 - [x] TypeScript 5.9
 - [x] Tailwind v4 (CSS-first config)
@@ -224,6 +248,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 ## BAB 7 — Workflow Klien (docs only, non-buildable)
 
 ### 7.1–7.4 — referensi
+
 - [ ] **Docs**: `docs/onboarding-form-template.md` — fields per section
 - [ ] **Docs**: `docs/development-timeline-checklist.md` — Day 0–7 template
 - [ ] **Docs**: `docs/post-launch-care-schedule.md` — week 1, month 1/3/6/12
@@ -242,9 +267,11 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 ## BAB 9 — Roadmap (mapped to git branches)
 
 ### Phase 0 — Validation (non-engineering)
+
 - [ ] **Docs**: `docs/phase-0-sales-playbook.md` — 10–15 outreach script + pain log template
 
 ### Phase 1 — Foundation Boilerplate (v0.1.0)
+
 - [x] `feature/repo-init` — gitignore, license, README
 - [x] `feature/monorepo-setup` — Turborepo + Bun, namespace `@webcraft/*`
 - [x] `feature/pkg-types` — SiteConfig, BlockInstance, all variant unions, data shapes, schema enums
@@ -264,6 +291,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [ ] `release/v0.1.0` — bump versions, CHANGELOG, merge `develop` → `main`, tag
 
 ### Phase 2 — Product Showcase (v0.2.0)
+
 - [ ] `feature/blocks-gallery` — masonry, grid-uniform, lightbox-carousel
 - [ ] `feature/blocks-stats` — counter-row, bento-style
 - [ ] `feature/blocks-team` — grid-photos, list-detailed
@@ -274,6 +302,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [ ] `release/v0.2.0`
 
 ### Phase 3 — Booking-First & Catalog-Heavy (v0.3.0)
+
 - [ ] `feature/blocks-booking-widget` — calendar + form
 - [ ] `feature/blocks-before-after`
 - [ ] `feature/blocks-property-listing` — filter + search
@@ -285,6 +314,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [ ] `release/v0.3.0`
 
 ### Phase 4 — Productize & Scale (docs + marketing, mostly non-engineering)
+
 - [ ] **Docs**: `docs/phase-4-marketing-checklist.md`
 - [ ] WebCraft sendiri di-build dengan WebCraft (eat own dogfood)
 
@@ -293,6 +323,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 ## BAB 10 — Success Metrics (definition only)
 
 ### 10.2 Quality Gates (build-time enforced)
+
 - [ ] Lighthouse Performance > 90 mobile (Lighthouse CI)
 - [ ] Lighthouse SEO > 95 (Lighthouse CI)
 - [ ] Lighthouse Accessibility > 90 (Lighthouse CI)
@@ -303,6 +334,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [ ] No horizontal scroll @ 375px (manual + visual regression future)
 
 ### 10.3 DX Targets
+
 - [ ] CLI scaffold < 5 minutes (depends on `feature/cli-new-client`)
 - [x] Zero TypeScript error (current state: hijau)
 - [x] Build with cache < 60s (current Turborepo cache hits)
@@ -320,4 +352,4 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 
 ---
 
-*Last sync: feature/pkg-seo merged. Next: `feature/pkg-integrations`.*
+_Last sync: feature/pkg-seo merged. Next: `feature/pkg-integrations`._
