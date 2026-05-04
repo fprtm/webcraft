@@ -4,6 +4,60 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] — 2026-05-04
+
+Phase 4 release. Closes out every actionable PRD item BAB 1–10 except the
+explicitly Phase-5-deferred backend integrations (Sanity, Supabase,
+Payment).
+
+### Added
+
+- **Motion applied to blocks** (`@webcraft/blocks`)
+  - Primitives wired into Hero (centered, split-with-cta), Features
+    (cards-elevated), Stats (counter-row, with new `<CountUp>` for the
+    number animation), and Testimonials (cards-grid).
+  - New `<StaggerItem>` wrapper for orchestrated children reveal.
+- **`@webcraft/i18n`** package — `id`/`en` default dictionaries (~30
+  shared UI keys: nav, cta, form, status), `t()` lookup with fallback
+  chain, `makeTranslator(locale)` curried helper, `localeFromConfig`
+  normaliser. `SiteConfig.i18n` optional override field.
+- **`@webcraft/seo/jsonld`** — JSX wrappers for every schema generator
+  (`<LocalBusinessJsonLd>`, `<FaqPageJsonLd>`, `<BreadcrumbJsonLd>`,
+  `<ServiceJsonLd>`, `<ProductJsonLd>`, `<ReviewJsonLd>`,
+  `<EventJsonLd>`, `<ArticleJsonLd>`, `<PersonJsonLd>`).
+- **`personSchema`** + `EducationalOccupationalCredential` for YMYL niches
+  (medical, legal, finance) — drives E-E-A-T signals.
+- **`@webcraft/integrations/analytics`** — `<PlausibleAnalytics>` and
+  `<VercelAnalytics>` wired into template-base layout via conditional
+  rendering.
+- **`@webcraft/presets`** — `contentTemplates.faqPatterns` /
+  `heroPatterns` / `trustPatterns` for all 4 presets.
+- **Plop scaffold** — `bun gen:block`, `bun gen:page` generators with
+  handlebars templates (`plop-templates/`).
+- **`scripts/seed-content.ts`** — `bun seed-content [--preset <id>]
+[--force]` generates starter `content/data/*.ts` per preset.
+- **`scripts/deploy-client.ts`** — `bun deploy-client [--skip-build]`
+  guided Vercel deploy with post-deploy checklist.
+- **Image SEO** — `next.config.js` AVIF/WebP formats + tuned device sizes;
+  optional `imageAlt`/`imageAlts`/`photoAlt` data fields with name-based
+  fallback.
+- **Heading hierarchy enforcement** — Vitest scans block sources to
+  guarantee only hero blocks use `<h1>` and non-hero use only h2/h3.
+- **Docs**: `google-business-profile-setup.md`, `premium-standards-guide.md`,
+  `i18n-setup.md`.
+- **Examples**: `apps/template-base/content/examples/fashion-product-showcase.config.ts`
+  — second client config showing full brand override (palette, fonts,
+  radius, schema).
+
+### Changed
+
+- `map/index.tsx` — replaced `<h4>` with `<p>` for "Jam Operasional"
+  label (caught by new heading hierarchy test).
+- `IntegrationsConfig` — added optional `plausibleDomain` and
+  `vercelAnalytics` fields.
+- `apps/template-base/app/layout.tsx` — wires Plausible + Vercel analytics
+  conditionally.
+
 ## [0.3.0] — 2026-05-04
 
 Phase 3 release. Completes the industry-specific block grid, upgrades all forms
