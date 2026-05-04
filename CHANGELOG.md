@@ -4,6 +4,94 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] — 2026-05-04
+
+Phase 5 — Backend & Production-Ready release. Closes the final
+previously-deferred PRD items (Sanity CMS, Supabase, Payment, WebCraft
+own site, GitHub auto-create) and applies the entire CRITICAL+HIGH
+findings from the security/quality audit. **100% of BAB 1–10 actionable
+items shipped.**
+
+### Added
+
+- **`@webcraft/db`** — Server-only Supabase adapter with NewLead /
+  NewBooking / NewPageView shapes; saveLead, saveBooking, savePageView,
+  isSupabaseEnabled. Tables schema + RLS recipe + GDPR/UU PDP guidance
+  in `docs/supabase-setup.md`. Optional via env: site works fine without
+  Supabase (email + WA still fire).
+- **`@webcraft/cms`** — Sanity adapter (CDN-cached read client + GROQ
+  loaders for Service / Product / Testimonial / Faq / Team / BlogPost)
+  with schema definitions exportable to a Sanity Studio. Full setup
+  playbook in `docs/sanity-setup.md` covering studio bootstrap, content
+  migration, image CDN, preview mode, deploy.
+- **`@webcraft/payment`** — Midtrans + Xendit hosted-checkout adapters
+  with hand-rolled fetch (no SDK dep), SHA-512 signature verification
+  with constant-time Buffer.compare, status mapping. `/api/payment/
+create` validates input + amount=sum(items) cross-check. Two webhook
+  routes verify signature and fan out to email + WA + Supabase. Full
+  guide in `docs/payment-setup.md` covering provider comparison,
+  sandbox testing, booking + payment composable flow.
+- **`apps/marketing`** — WebCraft's own marketing site built with
+  WebCraft. Indigo palette, Manrope/Inter, 9-block homepage
+  (hero/logo-cloud/features/stats/pricing/testimonials/faq/cta/footer)
+  with all three analytics adapters wired. Eat-own-dogfood validation.
+- **`scripts/new-client.ts`** — extended with optional `gh repo create`
+  and `vercel link` post-scaffold prompts. Auto-detects CLI availability
+  and falls back to printed manual commands.
+- **`docs/manual-setup-checklist.md`** — master index of every manual
+  setup step across Phase 1–4, environment variables table, pre-launch
+  QA gates.
+
+### Audit fixes (CRITICAL+HIGH from security review)
+
+- Server-side Zod validation on `/api/contact`, `/api/booking`,
+  `/api/payment/create`. Honeypot field on every form. Per-IP rate
+  limit (in-memory token bucket; persistent Postgres recipe documented).
+- Email header injection: `sanitizeHeader()` strips CR/LF; `isValidEmail`
+  regex on from/to/replyTo before passing to Nodemailer.
+- All four client forms (contact, booking calendar, booking inline,
+  quote builder × 2 variants) now check `res.ok` and surface server
+  errors instead of silently showing success on failure.
+- Booking inline form: missing `date` field added (server-side
+  required, was always 400'ing with success UI shown).
+- QuoteBuilder form-step: hooks-rule violation fixed (useForm before
+  early return).
+- JSON-LD XSS: `escapeJsonLd()` escapes `<`, `>`, `&`, U+2028, U+2029
+  in stringified payload. All inline JSON-LD scripts replaced with
+  JSX wrappers.
+- Safe href allowlist (`safeHref()`) on every dynamic href across
+  hero/cta/footer/logo-cloud/course-curriculum/treatment-list/pricing
+  blocks — defends against `javascript:` injection from CMS / config.
+- Analytics inline scripts: GA4/GTM/Pixel IDs regex-validated AND
+  JSON.stringified into script bodies (no template-literal escape
+  issues if site config sourced from CMS).
+- Sitemap iterates services + blog posts (was missing per-slug entries).
+- buildRobots drops deprecated `host` field.
+- buildMetadata: og locale converts id-ID → id_ID; og default falls
+  back to /api/og endpoint.
+- Blog frontmatter image now passes as `image` (was `ogImage` typo
+  silently dropped).
+- MDXRemote pinned with empty `components={{}}` map.
+- formatDate uses Asia/Jakarta to avoid SSR ↔ client TZ drift.
+- BeforeAfter slider: keyboard (Home/End/PageUp/Down + Arrow), touch
+  (pointer-down state instead of `e.buttons === 1`), aria-orientation,
+  aria-valuetext, touch-none.
+- Lightbox: Esc/Arrow handlers, focus trap to close button on open,
+  body scroll lock, focus restore on close.
+- Layout exports `viewport` per Next 16 guidance.
+- getAllPosts/getPostBySlug wrapped in React `cache()` to dedupe disk
+  reads per request.
+- Open-redirect: booking redirect uses `new URL(path, req.url)` so
+  user-supplied params can't redirect off-origin.
+- apps/template-base/.gitignore: `!.env.example` whitelist.
+
+### Changed
+
+- Root version 0.4.0 → 0.5.0.
+- Marketing site brings monorepo to 2 apps (template-base + marketing).
+- Manual setup steps consolidated into single index doc; PRD now
+  references it instead of fragmenting setup info across multiple docs.
+
 ## [0.4.0] — 2026-05-04
 
 Phase 4 release. Closes out every actionable PRD item BAB 1–10 except the
