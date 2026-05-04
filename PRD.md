@@ -316,7 +316,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 ### Phase 4 — Productize & Scale (docs + marketing, mostly non-engineering)
 
 - [x] **Docs**: `docs/phase-4-marketing-checklist.md` ([docs/phase-4-marketing-checklist.md](docs/phase-4-marketing-checklist.md))
-- [ ] WebCraft sendiri di-build dengan WebCraft (eat own dogfood)
+- [x] WebCraft sendiri di-build dengan WebCraft — `apps/marketing` shipped: home page dengan 9 blocks (hero/logo-cloud/features/stats/pricing/testimonials/faq/cta/footer), Manrope+Inter, indigo primary, sitemap+robots, GA+Plausible+Vercel analytics ([apps/marketing](apps/marketing))
 
 ---
 
