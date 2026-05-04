@@ -114,7 +114,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 ### 4.3 CLI Scaffold
 
 - [x] `bun new-client` interactive (Plop atau tsx + Inquirer): nama, niche, domain, brand color, WA — auto generate `site.config.ts` ([scripts/new-client.ts](scripts/new-client.ts))
-- [~] Auto-clone template, auto-create GitHub repo + Vercel link — `bun deploy-client` shipped untuk Vercel side ([scripts/deploy-client.ts](scripts/deploy-client.ts)); GitHub repo auto-creation belum (manual `gh repo create` sebagai fallback)
+- [x] Auto-create GitHub repo + Vercel link — `bun new-client` integrates `gh repo create` + `vercel link` (opt-in prompts), `bun deploy-client` handles `vercel --prod`. Manual fallback printed jika CLI tidak tersedia ([scripts/new-client.ts](scripts/new-client.ts), [scripts/deploy-client.ts](scripts/deploy-client.ts))
 - [x] Target < 5 menit dari prompt sampai `bun dev` running — `bun new-client` (interactive) + `bun seed-content` (preset starter) + `bun dev` chain
 
 ### 4.5 TypeScript Config
