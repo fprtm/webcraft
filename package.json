@@ -13,6 +13,8 @@
     "check-types": "turbo run check-types",
     "clean": "turbo run clean",
     "new-client": "bun run scripts/new-client.ts",
+    "seed-content": "bun run scripts/seed-content.ts",
+    "deploy-client": "bun run scripts/deploy-client.ts",
     "lighthouse-check": "bun run scripts/lighthouse-check.ts",
     "gen:block": "plop block",
     "gen:page": "plop page",

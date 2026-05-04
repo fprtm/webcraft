@@ -67,6 +67,10 @@ export interface IntegrationsConfig {
   googleAnalytics?: string | undefined;
   metaPixel?: string | undefined;
   googleTagManager?: string | undefined;
+  /** Plausible site identifier — usually the bare domain. */
+  plausibleDomain?: string | undefined;
+  /** Toggle Vercel Analytics — only effective when hosted on Vercel. */
+  vercelAnalytics?: boolean | undefined;
   /** Server-only env reference; never leak to client. */
   fonnteToken?: string | undefined;
   /** SMTP / Nodemailer config keys; values come from env. */

@@ -5,6 +5,8 @@ import {
   GoogleTagManager,
   GoogleTagManagerNoscript,
   MetaPixel,
+  PlausibleAnalytics,
+  VercelAnalytics,
 } from '@webcraft/integrations/analytics';
 import { buildMetadata } from '@webcraft/seo';
 import { site } from '../content/site.config';
@@ -43,6 +45,12 @@ export default function RootLayout({
           <GoogleTagManager containerId={site.integrations.googleTagManager} />
         ) : null}
         {site.integrations.metaPixel ? <MetaPixel pixelId={site.integrations.metaPixel} /> : null}
+        {site.integrations.plausibleDomain ? (
+          <PlausibleAnalytics domain={site.integrations.plausibleDomain} />
+        ) : null}
+        {site.integrations.vercelAnalytics ? (
+          <VercelAnalytics enabled={site.integrations.vercelAnalytics} />
+        ) : null}
       </body>
     </html>
   );
