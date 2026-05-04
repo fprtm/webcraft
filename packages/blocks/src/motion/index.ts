@@ -1,1 +1,9 @@
-export { FadeIn, SlideIn, StaggerContainer, ScaleOnHover } from './primitives';
+export {
+  FadeIn,
+  SlideIn,
+  StaggerContainer,
+  StaggerItem,
+  ScaleOnHover,
+  CountUp,
+  staggerItemVariants,
+} from './primitives';
