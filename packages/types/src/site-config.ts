@@ -91,6 +91,23 @@ export interface FeatureFlags {
 export type PageBlocks = Record<string, BlockInstance[]>;
 
 /**
+ * Optional per-site i18n override. Keys layered on top of `@webcraft/i18n`
+ * defaults. Activate by setting `features.multiLanguage = true` and
+ * picking `defaultLocale`. Each key uses the dotted convention used by
+ * `@webcraft/i18n`'s `t()` helper.
+ */
+export interface I18nConfig {
+  defaultLocale: 'id' | 'en';
+  /** Locales the site is published in. */
+  locales: Array<'id' | 'en'>;
+  /** Override or extend default dictionaries. */
+  overrides?: {
+    id?: Record<string, string>;
+    en?: Record<string, string>;
+  };
+}
+
+/**
  * Single source of truth per client.
  * Lives in `apps/template-base/content/site.config.ts`.
  * See PRD BAB 4.2 for the full anatomy.
@@ -116,4 +133,7 @@ export interface SiteConfig {
 
   // ─── Layout ─────────────────────────────────────────────────
   pages: PageBlocks;
+
+  /** Optional i18n setup. Only honoured when features.multiLanguage = true. */
+  i18n?: I18nConfig;
 }

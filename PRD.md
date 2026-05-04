@@ -310,7 +310,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [ ] `feature/preset-catalog-heavy`
 - [ ] `feature/contact-form-full` — RHF + Zod + Nodemailer + Fonnte
 - [x] `feature/blog-mdx` — MDX list/detail/RSS
-- [ ] `feature/i18n-id-en` — opsional add-on
+- [x] `feature/i18n-id-en` — `@webcraft/i18n` package dengan dictionary id/en + `t()`/`makeTranslator`/`localeFromConfig` helpers, opsional `siteI18n` field di SiteConfig + docs ([packages/i18n](packages/i18n), [docs/i18n-setup.md](docs/i18n-setup.md))
 - [ ] `release/v0.3.0`
 
 ### Phase 4 — Productize & Scale (docs + marketing, mostly non-engineering)
