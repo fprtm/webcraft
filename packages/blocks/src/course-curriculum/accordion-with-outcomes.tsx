@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { ChevronDown, BookOpen, Clock, CheckCircle2 } from 'lucide-react';
 import { Button } from '@webcraft/ui/button';
 import type { BlockComponentProps } from '../shared';
+import { safeHref } from '../shared';
 import type { CourseCurriculumData } from './types';
 
 export function CourseCurriculumAccordionWithOutcomes({
@@ -92,7 +93,7 @@ export function CourseCurriculumAccordionWithOutcomes({
         {data.ctaHref ? (
           <div className="mt-10 text-center">
             <Button asChild size="lg">
-              <a href={data.ctaHref}>{data.ctaLabel ?? 'Daftar Sekarang'}</a>
+              <a href={safeHref(data.ctaHref)}>{data.ctaLabel ?? 'Daftar Sekarang'}</a>
             </Button>
           </div>
         ) : null}

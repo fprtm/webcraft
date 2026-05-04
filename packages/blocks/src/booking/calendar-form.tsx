@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -15,31 +16,47 @@ const schema = z.object({
   name: z.string().min(2, 'Nama minimal 2 karakter'),
   phone: z.string().min(8, 'Nomor WhatsApp tidak valid'),
   notes: z.string().optional(),
+  /** Honeypot — hidden from humans, bots fill it. */
+  website: z.string().max(0).optional(),
 });
 
 type FormValues = z.infer<typeof schema>;
 
 export function BookingCalendarForm({ data }: BlockComponentProps<BookingData>) {
   const action = data?.formAction ?? '/api/booking';
-  const today = new Date().toISOString().slice(0, 10);
+  // `today` rendered server-side would freeze at build for SSG. Defer to client.
+  const [today, setToday] = useState('');
+  useEffect(() => {
+    setToday(new Date().toISOString().slice(0, 10));
+  }, []);
+
+  const [submitted, setSubmitted] = useState(false);
+  const [serverError, setServerError] = useState('');
 
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting, isSubmitSuccessful },
+    formState: { errors, isSubmitting },
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
   if (!data || data.services.length === 0) return null;
 
   async function onSubmit(values: FormValues) {
-    await fetch(action, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(values),
-    });
+    setServerError('');
+    try {
+      const res = await fetch(action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setSubmitted(true);
+    } catch (err) {
+      setServerError(err instanceof Error ? err.message : 'Gagal mengirim');
+    }
   }
 
-  if (isSubmitSuccessful) {
+  if (submitted) {
     return (
       <section className="bg-background py-20">
         <div className="container mx-auto px-4">
@@ -67,6 +84,15 @@ export function BookingCalendarForm({ data }: BlockComponentProps<BookingData>) 
           className="border-border bg-card mx-auto grid max-w-2xl gap-4 rounded-2xl border p-6"
           noValidate
         >
+          {/* Honeypot — visually hidden, ARIA hidden, autocomplete off so password managers don't fill it. */}
+          <input
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="sr-only"
+            {...register('website')}
+          />
           <div className="grid gap-1.5">
             <label htmlFor="booking-service" className="text-sm font-medium">
               Layanan
@@ -178,6 +204,11 @@ export function BookingCalendarForm({ data }: BlockComponentProps<BookingData>) 
             <Calendar className="mr-2 h-4 w-4" />
             {isSubmitting ? 'Mengirim…' : 'Booking Sekarang'}
           </Button>
+          {serverError ? (
+            <p className="text-destructive text-sm" role="alert">
+              {serverError}
+            </p>
+          ) : null}
         </form>
       </div>
     </section>

@@ -10,18 +10,29 @@ import type { QuoteBuilderData } from './types';
 export function QuoteBuilderInstantEstimate({ data }: BlockComponentProps<QuoteBuilderData>) {
   const [values, setValues] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [serverError, setServerError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const action = data?.formAction ?? '/api/contact';
 
   if (!data || data.fields.length === 0) return null;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    await fetch(action, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(values),
-    });
-    setSubmitted(true);
+    setServerError('');
+    setSubmitting(true);
+    try {
+      const res = await fetch(action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setSubmitted(true);
+    } catch (err) {
+      setServerError(err instanceof Error ? err.message : 'Gagal mengirim');
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -105,9 +116,14 @@ export function QuoteBuilderInstantEstimate({ data }: BlockComponentProps<QuoteB
                 {data.disclaimer ? (
                   <p className="text-muted-foreground text-xs">{data.disclaimer}</p>
                 ) : null}
-                <Button type="submit" className="w-full sm:w-auto">
-                  {data.submitLabel ?? 'Hitung Estimasi'}
+                <Button type="submit" disabled={submitting} className="w-full sm:w-auto">
+                  {submitting ? 'Mengirim…' : (data.submitLabel ?? 'Hitung Estimasi')}
                 </Button>
+                {serverError ? (
+                  <p className="text-destructive text-sm" role="alert">
+                    {serverError}
+                  </p>
+                ) : null}
               </form>
             )}
           </div>

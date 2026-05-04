@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { buildMetadata } from '@webcraft/seo';
-import { faqSchema } from '@webcraft/seo';
+import { FaqPageJsonLd } from '@webcraft/seo/jsonld';
 import { RenderBlocks } from '@webcraft/blocks/registry';
 import { CtaWaFloating } from '@webcraft/blocks/cta';
 import { site } from '../../content/site.config';
@@ -19,8 +19,7 @@ const dataMap: Record<string, unknown> = {
   hero: {
     eyebrow: 'FAQ',
     headline: 'Hal yang sering ditanyakan',
-    subheadline:
-      'Belum menemukan jawaban? Chat tim kami via WhatsApp untuk respon cepat.',
+    subheadline: 'Belum menemukan jawaban? Chat tim kami via WhatsApp untuk respon cepat.',
   },
   faqs,
   ctaWa,
@@ -30,10 +29,7 @@ const dataMap: Record<string, unknown> = {
 export default function FaqPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs.items)) }}
-      />
+      <FaqPageJsonLd faqs={faqs.items} />
       <RenderBlocks
         site={site}
         instances={[

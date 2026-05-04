@@ -12,6 +12,8 @@ const schema = z.object({
   email: z.string().email('Format email tidak valid'),
   phone: z.string().optional(),
   message: z.string().min(10, 'Pesan minimal 10 karakter'),
+  /** Honeypot — must stay empty. */
+  website: z.string().max(0).optional(),
 });
 
 type FormValues = z.infer<typeof schema>;
@@ -24,12 +26,13 @@ export interface ContactFormProps {
 
 export function ContactForm({ action, submitLabel, successMessage }: ContactFormProps) {
   const [serverError, setServerError] = useState('');
+  const [submitted, setSubmitted] = useState(false);
 
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting, isSubmitSuccessful },
+    formState: { errors, isSubmitting },
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
   async function onSubmit(values: FormValues) {
@@ -42,13 +45,14 @@ export function ContactForm({ action, submitLabel, successMessage }: ContactForm
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       reset();
+      setSubmitted(true);
     } catch (err) {
+      // Surface the error in-form; don't re-throw (RHF treats it as unhandled).
       setServerError(err instanceof Error ? err.message : 'Gagal mengirim');
-      throw err;
     }
   }
 
-  if (isSubmitSuccessful) {
+  if (submitted) {
     return (
       <p className="border-border bg-muted/30 text-foreground rounded-lg border p-4 text-sm">
         {successMessage}
@@ -58,6 +62,15 @@ export function ContactForm({ action, submitLabel, successMessage }: ContactForm
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+      {/* Honeypot — visually hidden, bots will fill in, humans won't. */}
+      <input
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="sr-only"
+        {...register('website')}
+      />
       <div>
         <label className="text-foreground text-sm font-medium" htmlFor="contact-name">
           Nama

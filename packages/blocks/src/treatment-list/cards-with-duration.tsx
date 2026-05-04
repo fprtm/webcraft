@@ -1,6 +1,6 @@
 import { Clock, Tag } from 'lucide-react';
 import { Button } from '@webcraft/ui/button';
-import { siteWaLink } from '../shared';
+import { safeHref, siteWaLink } from '../shared';
 import type { BlockComponentProps } from '../shared';
 import type { SiteConfig } from '@webcraft/types';
 import type { TreatmentListData } from './types';
@@ -63,7 +63,7 @@ export function TreatmentListCardsWithDuration({
               ) : null}
               <div className="mt-auto pt-5">
                 <Button asChild variant="outline" size="sm" className="w-full">
-                  <a href={waHref} target="_blank" rel="noopener noreferrer">
+                  <a href={safeHref(waHref)} target="_blank" rel="noopener noreferrer">
                     {data.ctaLabel ?? 'Konsultasi Gratis'}
                   </a>
                 </Button>

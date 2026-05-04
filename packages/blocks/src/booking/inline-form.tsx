@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -10,9 +10,11 @@ import type { BookingData } from './types';
 
 const schema = z.object({
   serviceId: z.string().min(1, 'Pilih layanan'),
-  time: z.string().optional(),
+  date: z.string().min(1, 'Pilih tanggal'),
+  time: z.string().min(1, 'Pilih jam'),
   name: z.string().min(2, 'Nama minimal 2 karakter'),
   phone: z.string().min(8, 'Nomor tidak valid'),
+  website: z.string().max(0).optional(),
 });
 
 type FormValues = z.infer<typeof schema>;
@@ -20,6 +22,11 @@ type FormValues = z.infer<typeof schema>;
 export function BookingInlineForm({ data }: BlockComponentProps<BookingData>) {
   const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const [serverError, setServerError] = useState('');
+  const [today, setToday] = useState('');
+  useEffect(() => {
+    setToday(new Date().toISOString().slice(0, 10));
+  }, []);
   const action = data?.formAction ?? '/api/booking';
 
   const {
@@ -32,12 +39,21 @@ export function BookingInlineForm({ data }: BlockComponentProps<BookingData>) {
   if (!data || data.services.length === 0) return null;
 
   async function onSubmit(values: FormValues) {
-    await fetch(action, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...values, time: selectedSlot ?? values.time }),
-    });
-    setDone(true);
+    setServerError('');
+    try {
+      const res = await fetch(action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...values,
+          time: selectedSlot ?? values.time,
+        }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setDone(true);
+    } catch (err) {
+      setServerError(err instanceof Error ? err.message : 'Gagal mengirim');
+    }
   }
 
   return (
@@ -54,6 +70,14 @@ export function BookingInlineForm({ data }: BlockComponentProps<BookingData>) {
             </p>
           ) : (
             <form onSubmit={handleSubmit(onSubmit)} className="mt-6 grid gap-4" noValidate>
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="sr-only"
+                {...register('website')}
+              />
               {data.timeSlots && data.timeSlots.length > 0 ? (
                 <fieldset className="grid gap-2">
                   <legend className="text-sm font-medium">Pilih jam</legend>
@@ -69,7 +93,7 @@ export function BookingInlineForm({ data }: BlockComponentProps<BookingData>) {
                       >
                         <input
                           type="radio"
-                          name="time"
+                          name="time-slot"
                           value={t}
                           className="sr-only"
                           onChange={() => {
@@ -83,6 +107,41 @@ export function BookingInlineForm({ data }: BlockComponentProps<BookingData>) {
                   </div>
                 </fieldset>
               ) : null}
+              <div className="grid gap-4 md:grid-cols-2">
+                <div>
+                  <label htmlFor="bk-inline-date" className="text-sm font-medium">
+                    Tanggal
+                  </label>
+                  <input
+                    id="bk-inline-date"
+                    type="date"
+                    min={today}
+                    aria-invalid={!!errors.date}
+                    className="border-input bg-background mt-1 w-full rounded-md border px-3 py-2 text-sm"
+                    {...register('date')}
+                  />
+                  {errors.date ? (
+                    <p className="text-destructive mt-0.5 text-xs">{errors.date.message}</p>
+                  ) : null}
+                </div>
+                {!data.timeSlots || data.timeSlots.length === 0 ? (
+                  <div>
+                    <label htmlFor="bk-inline-time" className="text-sm font-medium">
+                      Jam
+                    </label>
+                    <input
+                      id="bk-inline-time"
+                      type="time"
+                      aria-invalid={!!errors.time}
+                      className="border-input bg-background mt-1 w-full rounded-md border px-3 py-2 text-sm"
+                      {...register('time')}
+                    />
+                    {errors.time ? (
+                      <p className="text-destructive mt-0.5 text-xs">{errors.time.message}</p>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
               <div className="grid gap-4 md:grid-cols-3">
                 <div>
                   <select
@@ -133,6 +192,11 @@ export function BookingInlineForm({ data }: BlockComponentProps<BookingData>) {
               >
                 {isSubmitting ? 'Mengirim…' : 'Pesan Sekarang'}
               </Button>
+              {serverError ? (
+                <p className="text-destructive text-sm" role="alert">
+                  {serverError}
+                </p>
+              ) : null}
             </form>
           )}
         </div>

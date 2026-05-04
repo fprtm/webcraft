@@ -2,7 +2,7 @@ import { Check } from 'lucide-react';
 import { Button } from '@webcraft/ui/button';
 import Link from 'next/link';
 import type { BlockComponentProps } from '../shared';
-import { formatIdr, siteWaLink } from '../shared';
+import { formatIdr, safeHref, siteWaLink } from '../shared';
 import type { PricingData } from './types';
 
 export function PricingHeader({
@@ -66,7 +66,7 @@ export function PricingCards({ site, data }: BlockComponentProps<PricingData>) {
                   ))}
                 </ul>
                 <Button asChild className="mt-8" variant={tier.recommended ? 'default' : 'outline'}>
-                  <Link href={ctaHref}>{tier.ctaLabel ?? 'Pilih Paket'}</Link>
+                  <Link href={safeHref(ctaHref)}>{tier.ctaLabel ?? 'Pilih Paket'}</Link>
                 </Button>
               </article>
             );

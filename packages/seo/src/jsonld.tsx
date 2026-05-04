@@ -15,12 +15,36 @@ import {
 } from './schema';
 
 /**
+ * Escape JSON-LD payload for safe inclusion in `<script>`.
+ *
+ * `JSON.stringify` does NOT escape `<`, `>`, `&`, or LINE/PARAGRAPH SEPARATOR
+ * (U+2028 / U+2029). Without escaping, a Faq answer or testimonial body
+ * containing `</script><script>fetch(...)</script>` becomes XSS. We swap the
+ * dangerous sequences to `\uXXXX` form which JSON parsers handle transparently.
+ *
+ * Reference: OWASP JSON output encoding rules.
+ */
+const LINE_SEPARATOR = ' ';
+const PARAGRAPH_SEPARATOR = ' ';
+const LS_RE = new RegExp(LINE_SEPARATOR, 'g');
+const PS_RE = new RegExp(PARAGRAPH_SEPARATOR, 'g');
+
+function escapeJsonLd(value: unknown): string {
+  return JSON.stringify(value)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(LS_RE, '\\u2028')
+    .replace(PS_RE, '\\u2029');
+}
+
+/**
  * Render a JSON-LD payload as a `<script type="application/ld+json">`.
  * Plain helper used by every typed wrapper below.
  */
 function JsonLdScript({ data }: { data: Record<string, unknown> }) {
   return (
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: escapeJsonLd(data) }} />
   );
 }
 

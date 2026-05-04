@@ -21,28 +21,41 @@ function buildSchema(fields: QuoteField[]) {
   return z.object(shape);
 }
 
+type AnyValues = Record<string, unknown>;
+
 export function QuoteBuilderFormStep({ data }: BlockComponentProps<QuoteBuilderData>) {
   const [done, setDone] = useState(false);
+  const [serverError, setServerError] = useState('');
   const action = data?.formAction ?? '/api/contact';
 
-  if (!data || data.fields.length === 0) return null;
-
-  const schema = buildSchema(data.fields);
-  type FormValues = z.infer<typeof schema>;
+  // Schema is dynamic (depends on `data.fields`); we type form values
+  // generically as `AnyValues` for ergonomic access. Resolver is cast to
+  // satisfy RHF's stricter generic constraints — runtime behavior unchanged.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const schema: any = data ? buildSchema(data.fields) : z.object({});
 
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<FormValues>({ resolver: zodResolver(schema) });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  } = useForm<AnyValues>({ resolver: zodResolver(schema) as any });
 
-  async function onSubmit(values: FormValues) {
-    await fetch(action, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(values),
-    });
-    setDone(true);
+  if (!data || data.fields.length === 0) return null;
+
+  async function onSubmit(values: AnyValues) {
+    setServerError('');
+    try {
+      const res = await fetch(action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setDone(true);
+    } catch (err) {
+      setServerError(err instanceof Error ? err.message : 'Gagal mengirim');
+    }
   }
 
   return (
@@ -116,6 +129,11 @@ export function QuoteBuilderFormStep({ data }: BlockComponentProps<QuoteBuilderD
                 <ChevronRight className="mr-2 h-4 w-4" />
                 {isSubmitting ? 'Mengirim…' : (data.submitLabel ?? 'Minta Penawaran')}
               </Button>
+              {serverError ? (
+                <p className="text-destructive text-sm" role="alert">
+                  {serverError}
+                </p>
+              ) : null}
             </form>
           )}
         </div>
