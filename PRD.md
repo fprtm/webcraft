@@ -233,7 +233,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] React Hook Form + Zod — contact form + booking forms diupgrade ([packages/blocks/src/contact/contact-form.tsx](packages/blocks/src/contact/contact-form.tsx), [packages/blocks/src/booking](packages/blocks/src/booking))
 - [x] MDX content (`@next/mdx`) ([apps/template-base/app/blog](apps/template-base/app/blog), [apps/template-base/lib/blog.ts](apps/template-base/lib/blog.ts))
 - [ ] Sanity (deferred Phase 5 — saat 5+ klien aktif yang butuh CMS)
-- [ ] Supabase (deferred Phase 5 — saat butuh DB untuk leads/booking persistence)
+- [x] Supabase — `@webcraft/db` package + tables schema + setup doc; opsional via env, fallback ke email+WA aja kalau gak di-set ([packages/db](packages/db), [docs/supabase-setup.md](docs/supabase-setup.md))
 - [x] Email: **Nodemailer + Gmail SMTP** (free, dipilih user — bukan Resend per PRD) — `@webcraft/integrations/email`
 - [x] WA notif: **Fonnte free tier** — `@webcraft/integrations/whatsapp` `fonnteSend`
 - [x] WA chat: **wa.me link** — `@webcraft/integrations/whatsapp` `buildWaLink`

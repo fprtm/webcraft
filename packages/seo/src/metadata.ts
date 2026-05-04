@@ -21,15 +21,18 @@ interface BuildMetadataInput {
  * Centralises Open Graph, Twitter, canonical, robots, and locale so every
  * page-level `generateMetadata()` only has to pass title/description/path.
  */
-export function buildMetadata({
-  site,
-  page = {},
-}: BuildMetadataInput): Metadata {
+export function buildMetadata({ site, page = {} }: BuildMetadataInput): Metadata {
   const baseUrl = `https://${site.domain}`;
   const title = page.title ?? site.name;
   const description = page.description ?? site.description;
   const url = page.path ? `${baseUrl}${page.path}` : baseUrl;
-  const image = page.image ?? site.seo.ogImage ?? `${baseUrl}/og-default.jpg`;
+  // Default to the dynamic OG endpoint so missing /og-default.jpg never 404s.
+  const image =
+    page.image ??
+    site.seo.ogImage ??
+    `${baseUrl}/api/og/${encodeURIComponent(page.path ?? 'home')}`;
+  // OpenGraph wants underscore form (id_ID); SiteConfig.locale uses BCP47 dash (id-ID).
+  const ogLocale = (site.locale ?? 'id_ID').replace('-', '_');
 
   return {
     metadataBase: new URL(baseUrl),
@@ -40,16 +43,14 @@ export function buildMetadata({
     description,
     keywords: site.seo.keywords,
     alternates: { canonical: url },
-    robots: page.noindex
-      ? { index: false, follow: false }
-      : { index: true, follow: true },
+    robots: page.noindex ? { index: false, follow: false } : { index: true, follow: true },
     openGraph: {
       title,
       description,
       url,
       siteName: site.name,
       images: [{ url: image, width: 1200, height: 630, alt: title }],
-      locale: site.locale ?? 'id_ID',
+      locale: ogLocale,
       type: 'website',
     },
     twitter: {

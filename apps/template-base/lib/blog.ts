@@ -1,4 +1,5 @@
 import 'server-only';
+import { cache } from 'react';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import matter from 'gray-matter';
@@ -44,7 +45,10 @@ async function readPost(file: string): Promise<BlogPost | null> {
   };
 }
 
-export async function getAllPosts(): Promise<BlogPostMeta[]> {
+// React `cache()` dedupes calls within a single render pass — turns
+// repeated `getAllPosts()` calls into one disk scan even from sitemap +
+// page handler in the same request.
+export const getAllPosts = cache(async function getAllPosts(): Promise<BlogPostMeta[]> {
   let files: string[] = [];
   try {
     files = await fs.readdir(BLOG_DIR);
@@ -55,19 +59,23 @@ export async function getAllPosts(): Promise<BlogPostMeta[]> {
   const posts = await Promise.all(mdx.map((f) => readPost(f)));
   return posts
     .filter((p): p is BlogPost => p !== null)
-    .map((p): BlogPostMeta => ({
-      slug: p.slug,
-      title: p.title,
-      date: p.date,
-      ...(p.description ? { description: p.description } : {}),
-      ...(p.author ? { author: p.author } : {}),
-      ...(p.image ? { image: p.image } : {}),
-      ...(p.tags ? { tags: p.tags } : {}),
-    }))
+    .map(
+      (p): BlogPostMeta => ({
+        slug: p.slug,
+        title: p.title,
+        date: p.date,
+        ...(p.description ? { description: p.description } : {}),
+        ...(p.author ? { author: p.author } : {}),
+        ...(p.image ? { image: p.image } : {}),
+        ...(p.tags ? { tags: p.tags } : {}),
+      }),
+    )
     .sort((a, b) => (a.date < b.date ? 1 : -1));
-}
+});
 
-export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
+export const getPostBySlug = cache(async function getPostBySlug(
+  slug: string,
+): Promise<BlogPost | null> {
   const candidates = [`${slug}.mdx`, `${slug}.md`];
   for (const c of candidates) {
     try {
@@ -78,4 +86,4 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
     }
   }
   return null;
-}
+});

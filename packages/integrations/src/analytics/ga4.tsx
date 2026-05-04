@@ -14,12 +14,16 @@ export interface GoogleAnalyticsProps {
   measurementId?: string;
 }
 
+// GA4 measurement IDs are `G-XXXXXXXXXX` (alphanumeric, 9–12 chars after the prefix).
+const GA_ID_RE = /^G-[A-Z0-9]{6,16}$/;
+
 export function GoogleAnalytics({ measurementId }: GoogleAnalyticsProps) {
-  if (!measurementId) return null;
+  if (!measurementId || !GA_ID_RE.test(measurementId)) return null;
+  const safeId = JSON.stringify(measurementId);
   return (
     <>
       <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
+        src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`}
         strategy="afterInteractive"
       />
       <Script id="ga4-init" strategy="afterInteractive">
@@ -27,7 +31,7 @@ export function GoogleAnalytics({ measurementId }: GoogleAnalyticsProps) {
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', '${measurementId}', { anonymize_ip: true });
+          gtag('config', ${safeId}, { anonymize_ip: true });
         `}
       </Script>
     </>

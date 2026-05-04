@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "@webcraft/blocks": "*",
+    "@webcraft/db": "*",
+    "@webcraft/i18n": "*",
     "@webcraft/integrations": "*",
     "@webcraft/presets": "*",
     "@webcraft/seo": "*",
@@ -22,7 +24,8 @@
     "next": "16.2.0",
     "next-mdx-remote": "^6.0.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.13",

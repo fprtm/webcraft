@@ -1,11 +1,12 @@
 import { Button } from '@webcraft/ui/button';
-import { siteWaLink } from '../shared';
+import { safeHref, siteWaLink } from '../shared';
 import type { BlockComponentProps } from '../shared';
 import type { HeroCta, HeroData } from './types';
 import type { SiteConfig } from '@webcraft/types';
 
 function resolveHref(cta: HeroCta, site: SiteConfig): string {
-  return cta.href === 'wa:' ? siteWaLink(site) : cta.href;
+  if (cta.href === 'wa:') return siteWaLink(site);
+  return safeHref(cta.href);
 }
 
 export function HeroCtaButton({ cta, site }: { cta: HeroCta; site: SiteConfig }) {
@@ -24,10 +25,7 @@ export function fallbackHero(site: SiteConfig): HeroData {
   };
 }
 
-export function resolveHeroData(
-  site: SiteConfig,
-  data?: HeroData,
-): HeroData {
+export function resolveHeroData(site: SiteConfig, data?: HeroData): HeroData {
   if (!data) return fallbackHero(site);
   return data;
 }

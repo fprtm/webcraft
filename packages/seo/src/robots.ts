@@ -22,6 +22,6 @@ export function buildRobots(site: SiteConfig): MetadataRoute.Robots {
       { userAgent: 'Google-Extended', allow: '/' },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
+    // `host:` deprecated by Google since 2018; some crawlers warn on it.
   };
 }

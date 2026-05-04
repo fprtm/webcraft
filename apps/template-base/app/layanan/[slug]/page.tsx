@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { buildMetadata } from '@webcraft/seo';
-import { breadcrumbSchema, serviceSchema } from '@webcraft/seo';
+import { BreadcrumbJsonLd, ServiceJsonLd } from '@webcraft/seo/jsonld';
 import { RenderBlocks } from '@webcraft/blocks/registry';
 import { CtaWaFloating } from '@webcraft/blocks/cta';
 import { site } from '../../../content/site.config';
@@ -48,21 +48,13 @@ export default async function LayananDetailPage({ params }: PageProps) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema(site, svc)) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            breadcrumbSchema([
-              { name: 'Beranda', url: `https://${site.domain}` },
-              { name: 'Layanan', url: `https://${site.domain}/layanan` },
-              { name: svc.name, url: `https://${site.domain}/layanan/${svc.slug}` },
-            ]),
-          ),
-        }}
+      <ServiceJsonLd site={site} service={svc} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Beranda', url: `https://${site.domain}` },
+          { name: 'Layanan', url: `https://${site.domain}/layanan` },
+          { name: svc.name, url: `https://${site.domain}/layanan/${svc.slug}` },
+        ]}
       />
       <RenderBlocks
         site={site}
