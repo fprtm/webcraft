@@ -146,7 +146,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [ ] **Pilar 1 — Identitas kuat**: brand color/font/logo override per klien (mekanisme via tokens.css ✓, contoh klien belum)
 - [ ] **Pilar 2 — Visual Hierarchy**: hero block harus jawab "ini bisnis apa / untuk saya / next action" dalam 5 detik
 - [ ] **Pilar 3 — Anti-Monoton**: color rhythm, layout alternation, spacing variation enforced di preset block sequences
-- [x] **Pilar 4 — Animasi Purposeful**: Framer Motion primitives (FadeIn, SlideIn, StaggerContainer, ScaleOnHover) dengan `useReducedMotion` hook ([packages/blocks/src/motion](packages/blocks/src/motion))
+- [x] **Pilar 4 — Animasi Purposeful**: Framer Motion primitives (FadeIn, SlideIn, StaggerContainer/Item, ScaleOnHover, CountUp) — `useReducedMotion` di tiap primitive. Applied di Hero (centered, split), Features (cards-elevated), Stats (counter-row dengan CountUp), Testimonials (cards-grid) ([packages/blocks/src/motion](packages/blocks/src/motion))
 - [x] **Pilar 5 — Mobile-First**: touch-action manipulation, body 16px min, no horizontal scroll, prefers-reduced-motion ([packages/tailwind-config/src/base.css](packages/tailwind-config/src/base.css))
 
 ### 5.2 Design System
