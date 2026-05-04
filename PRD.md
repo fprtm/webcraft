@@ -176,7 +176,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] `apps/template-base/content/` (site.config.ts + data/\*.ts) ([apps/template-base/content](apps/template-base/content))
 - [x] `apps/template-base/app/{tentang,layanan,produk,galeri,blog,faq,kontak}/page.tsx` ([apps/template-base/app](apps/template-base/app))
 - [x] `apps/template-base/app/api/{contact,booking,og}/route.{ts,tsx}` ([apps/template-base/app/api/contact/route.ts](apps/template-base/app/api/contact/route.ts), [apps/template-base/app/api/booking/route.ts](apps/template-base/app/api/booking/route.ts), [apps/template-base/app/api/og/[slug]/route.tsx](apps/template-base/app/api/og/[slug]/route.tsx))
-- [~] `scripts/{new-client,seed-content,deploy-client,lighthouse-check}.ts` ([scripts/new-client.ts](scripts/new-client.ts), [scripts/lighthouse-check.ts](scripts/lighthouse-check.ts) shipped; seed-content/deploy-client pending)
+- [x] `scripts/{new-client,seed-content,deploy-client,lighthouse-check}.ts` — semua shipped ([scripts/new-client.ts](scripts/new-client.ts), [scripts/seed-content.ts](scripts/seed-content.ts), [scripts/deploy-client.ts](scripts/deploy-client.ts), [scripts/lighthouse-check.ts](scripts/lighthouse-check.ts))
 
 ### 6.4 Block Library
 
@@ -238,7 +238,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] WA notif: **Fonnte free tier** — `@webcraft/integrations/whatsapp` `fonnteSend`
 - [x] WA chat: **wa.me link** — `@webcraft/integrations/whatsapp` `buildWaLink`
 - [ ] Payment: Midtrans/Xendit (saat butuh)
-- [ ] Vercel Analytics + Plausible
+- [x] Vercel Analytics + Plausible — `<VercelAnalytics enabled>` dan `<PlausibleAnalytics domain>` di `@webcraft/integrations/analytics` ([packages/integrations/src/analytics](packages/integrations/src/analytics)), wired di template-base layout
 - [x] Hosting: Vercel (free tier)
 - [x] Monorepo: Turborepo + Bun workspaces (PRD says pnpm — kita pakai bun)
 - [x] Plop.js untuk scaffold ([plopfile.mjs](plopfile.mjs))
