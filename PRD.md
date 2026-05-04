@@ -237,7 +237,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] Email: **Nodemailer + Gmail SMTP** (free, dipilih user — bukan Resend per PRD) — `@webcraft/integrations/email`
 - [x] WA notif: **Fonnte free tier** — `@webcraft/integrations/whatsapp` `fonnteSend`
 - [x] WA chat: **wa.me link** — `@webcraft/integrations/whatsapp` `buildWaLink`
-- [ ] Payment: Midtrans/Xendit (deferred Phase 5 — saat ada klien e-commerce / booking berbayar)
+- [x] Payment: Midtrans + Xendit — `@webcraft/payment` package (kedua adapter, signature verify, status mapping) + `/api/payment/create` + 2 webhook routes + setup doc ([packages/payment](packages/payment), [docs/payment-setup.md](docs/payment-setup.md))
 - [x] Vercel Analytics + Plausible — `<VercelAnalytics enabled>` dan `<PlausibleAnalytics domain>` di `@webcraft/integrations/analytics` ([packages/integrations/src/analytics](packages/integrations/src/analytics)), wired di template-base layout
 - [x] Hosting: Vercel (free tier)
 - [x] Monorepo: Turborepo + Bun workspaces (PRD says pnpm — kita pakai bun)
