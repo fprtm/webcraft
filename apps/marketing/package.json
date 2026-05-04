@@ -1,0 +1,36 @@
+{
+  "name": "marketing",
+  "version": "0.5.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3001",
+    "build": "next build",
+    "start": "next start --port 3001",
+    "lint": "eslint --max-warnings 0",
+    "check-types": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@webcraft/blocks": "*",
+    "@webcraft/integrations": "*",
+    "@webcraft/presets": "*",
+    "@webcraft/seo": "*",
+    "@webcraft/tailwind-config": "*",
+    "@webcraft/types": "*",
+    "@webcraft/ui": "*",
+    "next": "16.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.13",
+    "@webcraft/eslint-config": "*",
+    "@webcraft/typescript-config": "*",
+    "@types/node": "^22.15.3",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "eslint": "^9.39.1",
+    "tailwindcss": "^4.1.13",
+    "typescript": "5.9.2"
+  }
+}
