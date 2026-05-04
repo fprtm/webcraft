@@ -13,8 +13,10 @@
   "dependencies": {
     "@webcraft/blocks": "*",
     "@webcraft/db": "*",
+    "@webcraft/cms": "*",
     "@webcraft/i18n": "*",
     "@webcraft/integrations": "*",
+    "@webcraft/payment": "*",
     "@webcraft/presets": "*",
     "@webcraft/seo": "*",
     "@webcraft/tailwind-config": "*",
