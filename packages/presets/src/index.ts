@@ -5,7 +5,7 @@ import { localServicePreset } from './local-service';
 import { productShowcasePreset } from './product-showcase';
 import type { IndustryPresetConfig } from './types';
 
-export type { IndustryPresetConfig } from './types';
+export type { IndustryPresetConfig, ContentTemplates } from './types';
 export { bookingFirstPreset } from './booking-first';
 export { catalogHeavyPreset } from './catalog-heavy';
 export { localServicePreset } from './local-service';

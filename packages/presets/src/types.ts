@@ -1,9 +1,17 @@
-import type {
-  BlockInstance,
-  BlockName,
-  IndustryPreset,
-  SchemaBusinessType,
-} from '@webcraft/types';
+import type { BlockInstance, BlockName, IndustryPreset, SchemaBusinessType } from '@webcraft/types';
+
+/**
+ * Q&A pattern + content hints per preset. Drives AEO copywriting (PRD BAB 3.5)
+ * and helps onboarding write FAQ + hero copy that ranks for the right intents.
+ */
+export interface ContentTemplates {
+  /** FAQ question patterns to seed onboarding. Replace placeholders with brand. */
+  faqPatterns: string[];
+  /** Hero headline patterns — outcome-first, 5-second test (PRD BAB 5.1 Pilar 2). */
+  heroPatterns: string[];
+  /** Trust copy used in CTA / footer ("Trusted by 500+ patients", etc.). */
+  trustPatterns?: string[];
+}
 
 /**
  * Defines an industry preset: which blocks render on the homepage by default,
@@ -30,7 +38,7 @@ export interface IndustryPresetConfig {
   /** Block names that often appear in this preset (used by CLI scaffolding). */
   recommendedBlocks: BlockName[];
   /** Free-tier integrations recommended for this vertical. */
-  recommendedIntegrations: ReadonlyArray<
-    'whatsapp' | 'email' | 'analytics' | 'pixel' | 'gtm'
-  >;
+  recommendedIntegrations: ReadonlyArray<'whatsapp' | 'email' | 'analytics' | 'pixel' | 'gtm'>;
+  /** Onboarding aid — Q&A and copy patterns optimised for this niche's search intents. */
+  contentTemplates?: ContentTemplates;
 }

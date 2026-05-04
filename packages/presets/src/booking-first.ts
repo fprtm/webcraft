@@ -40,4 +40,26 @@ export const bookingFirstPreset: IndustryPresetConfig = {
     'footer',
   ],
   recommendedIntegrations: ['whatsapp', 'email', 'analytics'],
+  contentTemplates: {
+    faqPatterns: [
+      'Bagaimana cara booking sesi di {brand}?',
+      'Apakah sesi konsultasi pertama {brand} gratis?',
+      'Berapa biaya per sesi {layanan}?',
+      'Apakah sesi bisa online / via Zoom?',
+      'Apakah bisa reschedule jika ada halangan?',
+      'Berapa lama proses {paket utama} sampai selesai?',
+      'Apakah ada paket pernikahan / event spesial?',
+      'Apa kualifikasi / pengalaman {brand}?',
+    ],
+    heroPatterns: [
+      '{outcome klien} bersama {tagline expert}.',
+      'Booking sesi {layanan utama} di {kota}, dijamin {USP}.',
+      '{layanan utama} dengan jadwal fleksibel — booking di bawah.',
+    ],
+    trustPatterns: [
+      '{jumlah}+ klien terlayani',
+      'Bersertifikat {sertifikasi}',
+      'Pengalaman {tahun}+ tahun',
+    ],
+  },
 };

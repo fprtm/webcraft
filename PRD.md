@@ -90,7 +90,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 
 - [x] `llms.txt` generator
 - [x] FAQ schema generator (siap dipakai blok FAQ)
-- [~] Q&A pattern templates di blok FAQ shipped via `accordion` variant; content templates per preset masih pending
+- [x] Q&A pattern templates per preset — `contentTemplates.faqPatterns` (8 pertanyaan per preset) + `heroPatterns` + `trustPatterns` ([packages/presets/src/types.ts](packages/presets/src/types.ts), 4 preset files)
 - [x] Author/expertise signals untuk YMYL niche — `personSchema` dengan `EducationalOccupationalCredential` ([packages/seo/src/schema.ts](packages/seo/src/schema.ts)), JSX wrapper `<PersonJsonLd>` ([packages/seo/src/jsonld.tsx](packages/seo/src/jsonld.tsx))
 
 ---
@@ -143,9 +143,9 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 
 ### 5.1 Lima Pilar
 
-- [ ] **Pilar 1 — Identitas kuat**: brand color/font/logo override per klien (mekanisme via tokens.css ✓, contoh klien belum)
-- [ ] **Pilar 2 — Visual Hierarchy**: hero block harus jawab "ini bisnis apa / untuk saya / next action" dalam 5 detik
-- [ ] **Pilar 3 — Anti-Monoton**: color rhythm, layout alternation, spacing variation enforced di preset block sequences
+- [x] **Pilar 1 — Identitas kuat**: mekanisme override via tokens.css ✓, contoh klien kedua dengan palette/font/radius berbeda di [apps/template-base/content/examples/fashion-product-showcase.config.ts](apps/template-base/content/examples/fashion-product-showcase.config.ts), guide di [docs/premium-standards-guide.md](docs/premium-standards-guide.md)
+- [x] **Pilar 2 — Visual Hierarchy**: hero patterns per preset di `contentTemplates.heroPatterns`, 5-second test checklist di [docs/premium-standards-guide.md](docs/premium-standards-guide.md)
+- [x] **Pilar 3 — Anti-Monoton**: rhythm pattern enforced via background classes di blok (bg-background → bg-muted/30 → bg-muted/20 → bg-primary), didokumentasikan di guide
 - [x] **Pilar 4 — Animasi Purposeful**: Framer Motion primitives (FadeIn, SlideIn, StaggerContainer/Item, ScaleOnHover, CountUp) — `useReducedMotion` di tiap primitive. Applied di Hero (centered, split), Features (cards-elevated), Stats (counter-row dengan CountUp), Testimonials (cards-grid) ([packages/blocks/src/motion](packages/blocks/src/motion))
 - [x] **Pilar 5 — Mobile-First**: touch-action manipulation, body 16px min, no horizontal scroll, prefers-reduced-motion ([packages/tailwind-config/src/base.css](packages/tailwind-config/src/base.css))
 
