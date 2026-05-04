@@ -130,7 +130,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] Prettier + `prettier-plugin-tailwindcss`
 - [x] VS Code workspace settings
 - [x] Husky + lint-staged pre-commit (eslint + prettier + tsc) ([.husky/pre-commit](.husky/pre-commit))
-- [ ] Plop / Turbo gen scaffold (`bun gen block`, `bun gen page`)
+- [x] Plop / Turbo gen scaffold (`bun gen:block`, `bun gen:page`) ([plopfile.mjs](plopfile.mjs), [plop-templates/](plop-templates/))
 - [x] Vitest untuk utilities + block snapshots ([packages/blocks/vitest.config.ts](packages/blocks/vitest.config.ts), [packages/blocks/src/**tests**](packages/blocks/src/__tests__))
 
 ### 4.7 Naming Convention
@@ -241,7 +241,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [ ] Vercel Analytics + Plausible
 - [x] Hosting: Vercel (free tier)
 - [x] Monorepo: Turborepo + Bun workspaces (PRD says pnpm — kita pakai bun)
-- [ ] Plop.js untuk scaffold
+- [x] Plop.js untuk scaffold ([plopfile.mjs](plopfile.mjs))
 
 ---
 

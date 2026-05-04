@@ -1,0 +1,24 @@
+import type { Metadata } from 'next';
+import { RenderBlocks } from '@webcraft/blocks/registry';
+import { CtaWaFloating } from '@webcraft/blocks/cta';
+import { site } from '../../content/site.config';
+
+export const metadata: Metadata = {
+  title: '{{title}}',
+  description: '{{description}}',
+};
+
+const sequence = site.pages['{{kebabCase slug}}'] ?? [];
+
+const dataMap: Record<string, unknown> = {
+  // TODO: add data references for blocks in the sequence
+};
+
+export default function {{pascalCase slug}}Page() {
+  return (
+    <>
+      <RenderBlocks instances={sequence} site={site} dataMap={dataMap} />
+      {site.features.floatingWA ? <CtaWaFloating site={site} /> : null}
+    </>
+  );
+}
