@@ -43,4 +43,26 @@ export const localServicePreset: IndustryPresetConfig = {
     'map',
   ],
   recommendedIntegrations: ['whatsapp', 'email', 'analytics'],
+  contentTemplates: {
+    faqPatterns: [
+      'Apakah {brand} buka di hari Minggu?',
+      'Berapa harga {layanan utama} di {brand}?',
+      'Apakah perlu booking dulu sebelum datang?',
+      'Apakah {brand} menerima BPJS / asuransi?',
+      'Berapa lama {layanan utama} berlangsung?',
+      'Bagaimana cara konsultasi di {brand}?',
+      'Apakah {brand} punya cabang di {kota lain}?',
+      'Metode pembayaran apa saja yang diterima di {brand}?',
+    ],
+    heroPatterns: [
+      '{layanan utama} terpercaya di {kota}.',
+      'Hasil nyata, ditangani {kredensial} berpengalaman.',
+      'Solusi {masalah klien} di {kota} — konsultasi gratis lewat WhatsApp.',
+    ],
+    trustPatterns: [
+      'Dipercaya {jumlah}+ pasien sejak {tahun}',
+      'Rating {nilai}/5 dari {jumlah}+ ulasan Google',
+      'Tim profesional bersertifikat',
+    ],
+  },
 };

@@ -29,15 +29,28 @@ export const catalogHeavyPreset: IndustryPresetConfig = {
   recommendedPages: ['tentang', 'listing', 'kontak'],
   requiredData: ['listings', 'features', 'stats'],
   optionalData: ['testimonials', 'gallery', 'faqs'],
-  recommendedBlocks: [
-    'hero',
-    'listing',
-    'stats',
-    'features',
-    'map',
-    'cta',
-    'footer',
-    'contact',
-  ],
+  recommendedBlocks: ['hero', 'listing', 'stats', 'features', 'map', 'cta', 'footer', 'contact'],
   recommendedIntegrations: ['whatsapp', 'email', 'analytics'],
+  contentTemplates: {
+    faqPatterns: [
+      'Apakah {brand} punya {kategori} di range harga {harga}?',
+      'Bagaimana cara survey unit / sample dari {brand}?',
+      'Apakah {brand} terima konsinyasi / kerja sama dealer?',
+      'Bagaimana proses pembelian {kategori utama} di {brand}?',
+      'Apakah harga di website {brand} sudah final atau bisa nego?',
+      'Apakah {brand} menyediakan kredit / cicilan?',
+      'Berapa lama proses pengiriman ke {kota lain}?',
+      'Apakah ada minimum order untuk B2B?',
+    ],
+    heroPatterns: [
+      '{kategori} terlengkap di {kota}, harga distributor.',
+      'Cari {kategori}? Filter ratusan unit langsung di sini.',
+      'Mitra {kategori} terpercaya untuk {target B2B}.',
+    ],
+    trustPatterns: [
+      '{jumlah}+ unit terjual setiap bulan',
+      'Mitra {jumlah}+ dealer di seluruh Indonesia',
+      'Layanan after-sales {tahun}+ tahun',
+    ],
+  },
 };
