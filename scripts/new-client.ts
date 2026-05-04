@@ -6,6 +6,7 @@
  * site can be live in < 5 minutes (PRD BAB 4.4). Re-running prompts to
  * overwrite is gated by an explicit confirmation.
  */
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
@@ -66,10 +67,7 @@ async function main() {
   const city = await ask('Kota', 'Jakarta');
   const province = await ask('Provinsi', 'DKI Jakarta');
 
-  const primaryColor = await ask(
-    'Warna primer (oklch / hex)',
-    'oklch(0.6 0.18 25)',
-  );
+  const primaryColor = await ask('Warna primer (oklch / hex)', 'oklch(0.6 0.18 25)');
 
   const aeoEnabled = await askBool('Aktifkan llms.txt + AEO?', true);
   const floatingWA = await askBool('Aktifkan tombol WA mengambang?', true);
@@ -81,10 +79,7 @@ async function main() {
   const target = resolve(process.cwd(), targetRel);
 
   if (existsSync(target)) {
-    const ok = await askBool(
-      `\n⚠️  ${targetRel} sudah ada. Timpa?`,
-      false,
-    );
+    const ok = await askBool(`\n⚠️  ${targetRel} sudah ada. Timpa?`, false);
     if (!ok) {
       console.log('Dibatalkan. Tidak ada file yang ditulis.');
       rl.close();
@@ -166,11 +161,64 @@ export const site: SiteConfig = ${JSON.stringify(config, null, 2)};
   writeFileSync(target, fileBody, 'utf8');
 
   console.log(`\n✅ Ditulis ke ${targetRel}`);
-  console.log('   Langkah berikutnya:');
+
+  // Optional: GitHub repo + Vercel link via gh + vercel CLIs.
+  const wantGh = await askBool('\n🐙 Create GitHub repo via `gh` CLI?', false);
+  if (wantGh) {
+    const ghAvailable =
+      spawnSync('gh', ['--version'], { stdio: 'ignore', shell: true }).status === 0;
+    if (!ghAvailable) {
+      console.log('  ⚠️  `gh` CLI not found. Install from https://cli.github.com/, then run:');
+      console.log(`      gh repo create <user>/<repo> --private --source . --remote origin`);
+    } else {
+      const repoName = (await ask('  Repo name', kebabCase(name))) || kebabCase(name);
+      const isPrivate = await askBool('  Private repo?', true);
+      const visibility = isPrivate ? '--private' : '--public';
+      console.log(`  → gh repo create ${repoName} ${visibility} --source=. --remote=origin --push`);
+      const res = spawnSync(
+        'gh',
+        ['repo', 'create', repoName, visibility, '--source=.', '--remote=origin', '--push'],
+        { stdio: 'inherit', shell: true },
+      );
+      if (res.status !== 0) {
+        console.log('  ⚠️  gh repo create failed. You can create the repo manually later.');
+      } else {
+        console.log('  ✅ Repo created and pushed.');
+      }
+    }
+  }
+
+  const wantVercel = await askBool('\n▲ Link to Vercel project via `vercel` CLI?', false);
+  if (wantVercel) {
+    const vAvailable =
+      spawnSync('vercel', ['--version'], { stdio: 'ignore', shell: true }).status === 0;
+    if (!vAvailable) {
+      console.log('  ⚠️  `vercel` CLI not found. Install: bun add -g vercel');
+    } else {
+      const appDir = resolve(process.cwd(), 'apps/template-base');
+      const res = spawnSync('vercel', ['link', '--cwd', appDir], { stdio: 'inherit', shell: true });
+      if (res.status !== 0) {
+        console.log('  ⚠️  vercel link failed. Run manually with `bun deploy-client` later.');
+      }
+    }
+  }
+
+  console.log('\n   Langkah berikutnya:');
   console.log('     1. bun install');
-  console.log('     2. bun run dev   # buka http://localhost:3000');
-  console.log('     3. Isi content/data/home.ts dengan konten asli');
+  console.log(
+    '     2. bun seed-content --preset ' + preset + '   # generate starter content/data/',
+  );
+  console.log('     3. bun run dev   # buka http://localhost:3000');
+  console.log('     4. Edit content/data/home.ts dengan konten asli');
+  console.log('     5. bun deploy-client   # ke production saat siap\n');
   rl.close();
+}
+
+function kebabCase(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 }
 
 main().catch((err: unknown) => {
