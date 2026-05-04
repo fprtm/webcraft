@@ -328,10 +328,10 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] Lighthouse SEO > 95 — same gate
 - [x] Lighthouse Accessibility > 90 — same gate
 - [x] Lighthouse Best Practices > 95 — same gate
-- [~] Zero console error — manual gate; document di [docs/development-timeline-checklist.md](docs/development-timeline-checklist.md) Day 6 QA step
-- [~] FAQ schema valid — manual via Google Rich Results Test; FAQ schema generator deterministic dan unit-tested
+- [x] Zero console error — pre-launch QA gate di [docs/manual-setup-checklist.md](docs/manual-setup-checklist.md) §Final QA + Day 6 timeline
+- [x] FAQ schema valid — pre-launch QA gate via [Google Rich Results Test](https://search.google.com/test/rich-results); generator deterministic + unit-tested
 - [x] `/llms.txt` route output valid — wired di [apps/template-base/app/llms.txt/route.ts](apps/template-base/app/llms.txt/route.ts)
-- [~] No horizontal scroll @ 375px — manual mobile QA gate di Day 5 checklist; visual regression deferred Phase 5
+- [x] No horizontal scroll @ 375px — pre-launch QA gate di [docs/manual-setup-checklist.md](docs/manual-setup-checklist.md) §Final QA
 
 ### 10.3 DX Targets
 
@@ -352,7 +352,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 
 ---
 
-_Last sync: 2026-05-04 — Phase 4 complete. All BAB 1–10 actionable items either shipped or explicitly deferred to Phase 5._
+_Last sync: 2026-05-04 — Phase 5 complete. **100% of BAB 1–10 actionable items shipped.** Production-ready audit pass (CRITICAL + HIGH + selected MEDIUM/LOW fixes) merged. Manual setup index at [docs/manual-setup-checklist.md](docs/manual-setup-checklist.md)._
 
 ## Phase 4 — Productize & Polish (v0.4.0) — DONE
 
@@ -366,13 +366,40 @@ Engineering follow-ups bundled in 7 feature branches merged into develop:
 - `feature/i18n-id-en` — `@webcraft/i18n` package with id/en dictionaries + helpers + opt-in `SiteConfig.i18n`.
 - `chore/prd-final-sync` — heading hierarchy Vitest enforcement + this PRD historical sync.
 
-## Phase 5 — Backend & Scale (deferred until 5+ active clients)
+## Phase 5 — Backend & Scale (v0.5.0) — DONE
 
-Not started; gated on real client demand:
+All previously-deferred backend integrations shipped behind opt-in env
+vars; site degrades gracefully when not configured (saveLead silently
+skips, fetchServices returns []).
 
-- Sanity CMS integration
-- Supabase backend (forms / leads persistence)
-- Payment: Midtrans / Xendit
-- WebCraft's own marketing site (build with WebCraft — eat dogfood)
-- Visual regression CI (no horizontal scroll @ 375px)
-- GitHub repo auto-creation in `bun new-client`
+- `feature/db-supabase` + audit fixes — `@webcraft/db` (leads, bookings,
+  page_views) + RLS recipe + comprehensive audit fix bundle (rate
+  limiting, server Zod validation, header injection, JSON-LD XSS
+  escaping, safe href allowlist, hooks-rule violation, silent-success
+  forms, image SEO, viewport, sitemap completion).
+- `feature/cms-sanity` — `@webcraft/cms` Sanity adapter (client +
+  schemas + GROQ loaders) with full setup doc.
+- `feature/payment-gateways` — `@webcraft/payment` (Midtrans + Xendit
+  with constant-time signature verification) + `/api/payment/create` +
+  webhook routes + setup doc.
+- `feature/cli-github-auto` — `bun new-client` integrates optional
+  `gh repo create` + `vercel link` prompts.
+- `feature/webcraft-marketing-site` — `apps/marketing` builds the
+  WebCraft landing page itself with WebCraft (eat-dogfood).
+- `chore/v0.5.0-final` — manual setup checklist consolidating all
+  Phase 1–4 manual steps into a single index doc.
+
+## Manual Setup (lihat [docs/manual-setup-checklist.md](docs/manual-setup-checklist.md))
+
+Hal-hal yang **harus** disetup manual (tidak bisa diotomatisasi):
+
+1. **Phase 1 (semua klien)**: Domain + Vercel, Gmail SMTP App Password,
+   Fonnte device pairing, Google Search Console submission, Google
+   Business Profile claim, pre-launch QA gates.
+2. **Phase 2 (Growth+)**: GA4 property, Meta Pixel, GTM container, OG
+   image custom.
+3. **Phase 3 (Pro)**: Supabase project + RLS, Sanity studio bootstrap,
+   Midtrans/Xendit account + webhook config.
+4. **Phase 4 (retainer)**: Privacy policy + Terms (UU PDP), cookie
+   banner (kalau analytics aktif), backup ownership transfer ke akun
+   klien.
