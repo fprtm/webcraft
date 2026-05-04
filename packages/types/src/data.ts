@@ -17,6 +17,8 @@ export interface Service {
   priceLabel?: string;
   /** Public path under `/public`. */
   image?: string;
+  /** Override the `<img alt>` attribute. Defaults to `name` when omitted. */
+  imageAlt?: string;
   /** Lucide icon name (e.g. "Stethoscope"). Falls back to `image` when absent. */
   icon?: string;
   /** Optional grouping label shown as section / tab heading. */
@@ -32,6 +34,8 @@ export interface Product {
   /** Original price for strike-through display. */
   compareAtPrice?: number;
   images: string[];
+  /** Per-image alt text — same length & order as `images`. Falls back to `name`. */
+  imageAlts?: string[];
   /** Inventory hint for `availability` schema field. */
   inStock?: boolean;
   category?: string;
@@ -62,6 +66,8 @@ export interface TeamMember {
   role: string;
   bio?: string;
   photo?: string;
+  /** Override the `<img alt>` attribute. Defaults to `${name} — ${role}`. */
+  photoAlt?: string;
   /** For YMYL niches (medical, legal, finance). */
   credentials?: string[];
   social?: {

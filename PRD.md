@@ -76,7 +76,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 ### 3.3 On-Page SEO
 
 - [ ] H1/H2/H3 hierarchy enforcement di blocks (linter atau test)
-- [ ] Image SEO: `next/image` with priority untuk hero, AVIF/WebP otomatis, alt mandatory di block API
+- [x] Image SEO: hero pakai `priority`, AVIF/WebP via `images.formats` ([apps/template-base/next.config.js](apps/template-base/next.config.js)), `imageAlt`/`imageAlts`/`photoAlt` opsional di Service/Product/TeamMember dengan fallback ke `name`
 - [x] URL Indonesian slug structure: `/tentang`, `/layanan`, `/produk`, `/galeri`, `/blog`, `/faq`, `/kontak` ([apps/template-base/app](apps/template-base/app))
 
 ### 3.4 Local SEO
@@ -84,14 +84,14 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] Schema NAP via `localBusinessSchema` (alamat, koordinat, jam, payment methods)
 - [x] Footer block dengan NAP konsisten ([packages/blocks/src/footer/detailed-multi-column.tsx](packages/blocks/src/footer/detailed-multi-column.tsx))
 - [x] Embed Google Maps block (block: map) — [packages/blocks/src/map](packages/blocks/src/map)
-- [ ] Onboarding checklist: GBP setup di docs/
+- [x] Onboarding checklist: GBP setup di docs/ ([docs/google-business-profile-setup.md](docs/google-business-profile-setup.md))
 
 ### 3.5 AEO
 
 - [x] `llms.txt` generator
 - [x] FAQ schema generator (siap dipakai blok FAQ)
 - [~] Q&A pattern templates di blok FAQ shipped via `accordion` variant; content templates per preset masih pending
-- [ ] Author/expertise signals untuk YMYL niche (Person + EducationalOccupationalCredential schema)
+- [x] Author/expertise signals untuk YMYL niche — `personSchema` dengan `EducationalOccupationalCredential` ([packages/seo/src/schema.ts](packages/seo/src/schema.ts)), JSX wrapper `<PersonJsonLd>` ([packages/seo/src/jsonld.tsx](packages/seo/src/jsonld.tsx))
 
 ---
 
@@ -221,7 +221,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 ### 6.6 SEO + AEO Package
 
 - [x] `buildMetadata`, schema generators (LocalBusiness/Service/Product/FAQ/Breadcrumb/Review), sitemap, robots, llms.txt — sudah di [packages/seo](packages/seo/)
-- [ ] React JSX components per schema (`<LocalBusinessJsonLd>`, `<FaqPageJsonLd>`, dst) — opsional, current API plain object enough
+- [x] React JSX components per schema: `<LocalBusinessJsonLd>`, `<FaqPageJsonLd>`, `<BreadcrumbJsonLd>`, `<ServiceJsonLd>`, `<ProductJsonLd>`, `<ReviewJsonLd>`, `<EventJsonLd>`, `<ArticleJsonLd>`, `<PersonJsonLd>` ([packages/seo/src/jsonld.tsx](packages/seo/src/jsonld.tsx))
 
 ### 6.7 Stack Detail
 
