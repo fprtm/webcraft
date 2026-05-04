@@ -39,4 +39,26 @@ export const productShowcasePreset: IndustryPresetConfig = {
     'footer',
   ],
   recommendedIntegrations: ['whatsapp', 'email', 'analytics'],
+  contentTemplates: {
+    faqPatterns: [
+      'Apakah {brand} ready stock?',
+      'Berapa lama pengiriman ke {kota}?',
+      'Apakah ada size chart / panduan ukuran?',
+      'Bagaimana cara return atau tukar barang di {brand}?',
+      'Apakah {brand} sudah BPOM / sertifikasi halal?',
+      'Apakah bisa COD (bayar di tempat)?',
+      'Apakah ada diskon untuk pembelian banyak / reseller?',
+      'Bagaimana cara melakukan order via WhatsApp?',
+    ],
+    heroPatterns: [
+      '{kategori produk} {USP unik} dari {kota}.',
+      'Dibuat dengan {bahan/proses} — {durabilitas/manfaat}.',
+      '{kategori produk} terpercaya {jumlah}+ pelanggan.',
+    ],
+    trustPatterns: [
+      '{jumlah}+ produk terjual',
+      'Rating 4.9/5 di marketplace',
+      'Pengiriman cepat seluruh Indonesia',
+    ],
+  },
 };

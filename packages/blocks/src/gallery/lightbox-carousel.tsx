@@ -2,13 +2,42 @@
 
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { BlockComponentProps } from '../shared';
 import { GalleryHeader } from './masonry';
 import type { GalleryData } from './types';
 
 export function GalleryLightboxCarousel({ data }: BlockComponentProps<GalleryData>) {
   const [active, setActive] = useState<number | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  // Always declare hooks before any early return.
+  useEffect(() => {
+    if (active === null) return;
+    function handleKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') setActive(null);
+      else if (e.key === 'ArrowLeft')
+        setActive((i) =>
+          i === null ? null : (i - 1 + (data?.items.length ?? 0)) % (data?.items.length ?? 1),
+        );
+      else if (e.key === 'ArrowRight')
+        setActive((i) => (i === null ? null : (i + 1) % (data?.items.length ?? 1)));
+    }
+    document.addEventListener('keydown', handleKey);
+    // Focus the close button so SR users land in the dialog.
+    closeBtnRef.current?.focus();
+    // Lock body scroll while lightbox open.
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', handleKey);
+      document.body.style.overflow = prevOverflow;
+      // Restore focus to the trigger that opened the lightbox.
+      triggerRef.current?.focus();
+    };
+  }, [active, data?.items.length]);
+
   if (!data || data.items.length === 0) return null;
   const items = data.items;
   const close = () => setActive(null);
@@ -24,8 +53,11 @@ export function GalleryLightboxCarousel({ data }: BlockComponentProps<GalleryDat
             <button
               key={`${item.src}-${idx}`}
               type="button"
-              onClick={() => setActive(idx)}
-              className="relative aspect-square overflow-hidden rounded-lg bg-muted transition-opacity hover:opacity-90"
+              onClick={(e) => {
+                triggerRef.current = e.currentTarget;
+                setActive(idx);
+              }}
+              className="bg-muted relative aspect-square overflow-hidden rounded-lg transition-opacity hover:opacity-90"
             >
               <Image
                 src={item.src}
@@ -47,6 +79,7 @@ export function GalleryLightboxCarousel({ data }: BlockComponentProps<GalleryDat
           onClick={close}
         >
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={(e) => {
               e.stopPropagation();
@@ -88,7 +121,7 @@ export function GalleryLightboxCarousel({ data }: BlockComponentProps<GalleryDat
               alt={items[active]!.alt}
               width={1600}
               height={1200}
-              className="h-auto max-h-[80vh] w-auto mx-auto rounded-lg object-contain"
+              className="mx-auto h-auto max-h-[80vh] w-auto rounded-lg object-contain"
             />
             {items[active]!.caption ? (
               <figcaption className="mt-3 text-center text-sm text-white/80">

@@ -4,22 +4,27 @@ import Link from 'next/link';
 import type { BlockComponentProps } from '../shared';
 import { formatIdr } from '../shared';
 import type { CatalogData } from './types';
-import { getCatalogItemImage } from './types';
+import { getCatalogItemAlt, getCatalogItemImage } from './types';
 
-export function CatalogHeader({ heading, subheading }: { heading?: string; subheading?: string }) {
+export function CatalogHeader({
+  heading,
+  subheading,
+}: {
+  heading?: string | undefined;
+  subheading?: string | undefined;
+}) {
   if (!heading && !subheading) return null;
   return (
     <header className="mx-auto mb-12 max-w-2xl text-center">
-      {heading ? <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{heading}</h2> : null}
-      {subheading ? <p className="mt-3 text-base text-muted-foreground">{subheading}</p> : null}
+      {heading ? (
+        <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{heading}</h2>
+      ) : null}
+      {subheading ? <p className="text-muted-foreground mt-3 text-base">{subheading}</p> : null}
     </header>
   );
 }
 
-export function resolveCatalogHref(
-  data: CatalogData,
-  item: CatalogData['items'][number],
-): string {
+export function resolveCatalogHref(data: CatalogData, item: CatalogData['items'][number]): string {
   if (data.hrefBuilder) return data.hrefBuilder(item);
   return `/${item.slug}`;
 }
@@ -40,23 +45,17 @@ export function CatalogGrid({ data }: BlockComponentProps<CatalogData>) {
   );
 }
 
-function CatalogCard({
-  data,
-  item,
-}: {
-  data: CatalogData;
-  item: CatalogData['items'][number];
-}) {
+function CatalogCard({ data, item }: { data: CatalogData; item: CatalogData['items'][number] }) {
   const href = resolveCatalogHref(data, item);
   const image = getCatalogItemImage(item);
   return (
     <Link href={href} className="group block">
-      <Card className="overflow-hidden h-full transition-shadow hover:shadow-lg">
+      <Card className="h-full overflow-hidden transition-shadow hover:shadow-lg">
         {image ? (
-          <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
+          <div className="bg-muted relative aspect-[4/3] w-full overflow-hidden">
             <Image
               src={image}
-              alt={item.name}
+              alt={getCatalogItemAlt(item)}
               fill
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -71,7 +70,7 @@ function CatalogCard({
         </CardHeader>
         {item.price ? (
           <CardContent>
-            <p className="text-lg font-semibold text-primary">
+            <p className="text-primary text-lg font-semibold">
               {('priceLabel' in item && item.priceLabel) || formatIdr(item.price)}
             </p>
           </CardContent>

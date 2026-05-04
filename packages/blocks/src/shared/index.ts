@@ -1,2 +1,2 @@
 export type { BlockComponentProps } from './block-props';
-export { siteWaLink, formatIdr } from './format';
+export { siteWaLink, formatIdr, safeHref } from './format';

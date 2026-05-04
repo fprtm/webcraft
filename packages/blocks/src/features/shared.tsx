@@ -4,21 +4,19 @@ export function FeaturesHeader({
   heading,
   subheading,
 }: {
-  heading?: string;
-  subheading?: string;
+  heading?: string | undefined;
+  subheading?: string | undefined;
 }) {
   if (!heading && !subheading) return null;
   return (
     <div className="mx-auto max-w-2xl text-center">
       {heading ? (
-        <h2 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+        <h2 className="text-foreground text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
           {heading}
         </h2>
       ) : null}
       {subheading ? (
-        <p className="mt-4 text-base leading-7 text-muted-foreground">
-          {subheading}
-        </p>
+        <p className="text-muted-foreground mt-4 text-base leading-7">{subheading}</p>
       ) : null}
     </div>
   );

@@ -1,6 +1,6 @@
 {
   "name": "webcraft",
-  "version": "0.2.0",
+  "version": "0.5.0",
   "private": true,
   "description": "Industry-Agnostic Premium Website Boilerplate for UMKM Indonesia",
   "license": "MIT",
@@ -13,15 +13,34 @@
     "check-types": "turbo run check-types",
     "clean": "turbo run clean",
     "new-client": "bun run scripts/new-client.ts",
-    "lighthouse-check": "bun run scripts/lighthouse-check.ts"
+    "seed-content": "bun run scripts/seed-content.ts",
+    "deploy-client": "bun run scripts/deploy-client.ts",
+    "lighthouse-check": "bun run scripts/lighthouse-check.ts",
+    "gen:block": "plop block",
+    "gen:page": "plop page",
+    "gen": "plop",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,md,json,mdx,css}": [
+      "prettier --write"
+    ]
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@vitejs/plugin-react": "^6.0.1",
     "@webcraft/presets": "*",
     "@webcraft/types": "*",
+    "husky": "^9.1.7",
+    "jsdom": "^29.1.1",
+    "lint-staged": "^16.4.0",
+    "plop": "^4.0.5",
     "prettier": "^3.7.4",
     "prettier-plugin-tailwindcss": "^0.6.14",
     "turbo": "^2.9.6",
-    "typescript": "5.9.2"
+    "typescript": "5.9.2",
+    "vitest": "^4.1.5"
   },
   "engines": {
     "node": ">=20",

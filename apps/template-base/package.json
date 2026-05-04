@@ -12,15 +12,22 @@
   },
   "dependencies": {
     "@webcraft/blocks": "*",
+    "@webcraft/db": "*",
+    "@webcraft/cms": "*",
+    "@webcraft/i18n": "*",
     "@webcraft/integrations": "*",
+    "@webcraft/payment": "*",
     "@webcraft/presets": "*",
     "@webcraft/seo": "*",
     "@webcraft/tailwind-config": "*",
     "@webcraft/types": "*",
     "@webcraft/ui": "*",
+    "gray-matter": "^4.0.3",
     "next": "16.2.0",
+    "next-mdx-remote": "^6.0.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.13",

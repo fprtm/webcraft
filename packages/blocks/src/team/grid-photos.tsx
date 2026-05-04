@@ -2,12 +2,20 @@ import Image from 'next/image';
 import type { BlockComponentProps } from '../shared';
 import type { TeamData } from './types';
 
-export function TeamHeader({ heading, subheading }: { heading?: string; subheading?: string }) {
+export function TeamHeader({
+  heading,
+  subheading,
+}: {
+  heading?: string | undefined;
+  subheading?: string | undefined;
+}) {
   if (!heading && !subheading) return null;
   return (
     <header className="mx-auto mb-12 max-w-2xl text-center">
-      {heading ? <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{heading}</h2> : null}
-      {subheading ? <p className="mt-3 text-base text-muted-foreground">{subheading}</p> : null}
+      {heading ? (
+        <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{heading}</h2>
+      ) : null}
+      {subheading ? <p className="text-muted-foreground mt-3 text-base">{subheading}</p> : null}
     </header>
   );
 }
@@ -22,20 +30,20 @@ export function TeamGridPhotos({ data }: BlockComponentProps<TeamData>) {
           {data.items.map((member) => (
             <li key={member.name} className="text-center">
               {member.photo ? (
-                <div className="relative mx-auto h-40 w-40 overflow-hidden rounded-full bg-muted">
+                <div className="bg-muted relative mx-auto h-40 w-40 overflow-hidden rounded-full">
                   <Image
                     src={member.photo}
-                    alt={member.name}
+                    alt={member.photoAlt ?? `${member.name} — ${member.role}`}
                     fill
                     sizes="160px"
                     className="object-cover"
                   />
                 </div>
               ) : (
-                <div className="mx-auto h-40 w-40 rounded-full bg-muted" aria-hidden="true" />
+                <div className="bg-muted mx-auto h-40 w-40 rounded-full" aria-hidden="true" />
               )}
               <div className="mt-4 text-base font-semibold">{member.name}</div>
-              <div className="text-sm text-muted-foreground">{member.role}</div>
+              <div className="text-muted-foreground text-sm">{member.role}</div>
             </li>
           ))}
         </ul>

@@ -26,6 +26,9 @@ export type BookingVariant = 'calendar-form' | 'inline-form';
 export type BeforeAfterVariant = 'slider' | 'side-by-side';
 export type MenuVariant = 'category-tabs' | 'list-grouped';
 export type ListingVariant = 'grid-with-filter' | 'map-with-list';
+export type CourseCurriculumVariant = 'modules-list' | 'accordion-with-outcomes';
+export type TreatmentListVariant = 'cards-with-duration' | 'list-with-price';
+export type QuoteBuilderVariant = 'form-step' | 'instant-estimate';
 
 // ─── Discriminated Block Instance Union ─────────────────────────────────────
 /** A single rendered block in a page sequence. */
@@ -47,7 +50,10 @@ export type BlockInstance =
   | { block: 'booking'; variant?: BookingVariant; data?: string }
   | { block: 'before-after'; variant?: BeforeAfterVariant; data?: string }
   | { block: 'menu'; variant?: MenuVariant; data?: string }
-  | { block: 'listing'; variant?: ListingVariant; data?: string };
+  | { block: 'listing'; variant?: ListingVariant; data?: string }
+  | { block: 'course-curriculum'; variant?: CourseCurriculumVariant; data?: string }
+  | { block: 'treatment-list'; variant?: TreatmentListVariant; data?: string }
+  | { block: 'quote-builder'; variant?: QuoteBuilderVariant; data?: string };
 
 export type BlockName = BlockInstance['block'];
 

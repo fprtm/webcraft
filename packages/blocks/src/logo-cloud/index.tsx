@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import type { BlockComponentProps } from '../shared';
+import { safeHref } from '../shared';
 
 export interface LogoCloudItem {
   src: string;
@@ -30,7 +31,7 @@ export function LogoCloudGrid({ data }: BlockComponentProps<LogoCloudData>) {
     <section className="bg-background py-16">
       <div className="container mx-auto px-4">
         {data.heading ? (
-          <p className="mb-8 text-center text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-muted-foreground mb-8 text-center text-sm font-semibold uppercase tracking-wider">
             {data.heading}
           </p>
         ) : null}
@@ -38,7 +39,7 @@ export function LogoCloudGrid({ data }: BlockComponentProps<LogoCloudData>) {
           {data.items.map((item) => (
             <li key={item.src}>
               {item.href ? (
-                <a href={item.href} target="_blank" rel="noreferrer noopener">
+                <a href={safeHref(item.href)} target="_blank" rel="noreferrer noopener">
                   <LogoImage item={item} />
                 </a>
               ) : (
@@ -56,10 +57,10 @@ export function LogoCloudMarquee({ data }: BlockComponentProps<LogoCloudData>) {
   if (!data || data.items.length === 0) return null;
   // CSS-only marquee: duplicate the list and animate via inline style.
   return (
-    <section className="overflow-hidden bg-background py-16">
+    <section className="bg-background overflow-hidden py-16">
       <div className="container mx-auto px-4">
         {data.heading ? (
-          <p className="mb-8 text-center text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-muted-foreground mb-8 text-center text-sm font-semibold uppercase tracking-wider">
             {data.heading}
           </p>
         ) : null}

@@ -26,3 +26,14 @@ export function getCatalogItemImage(item: CatalogItem): string | undefined {
   }
   return undefined;
 }
+
+/** Resolve alt text for the lead catalog image. Falls back to `name`. */
+export function getCatalogItemAlt(item: CatalogItem): string {
+  if ('imageAlts' in item && Array.isArray(item.imageAlts) && item.imageAlts[0]) {
+    return item.imageAlts[0];
+  }
+  if ('imageAlt' in item && typeof item.imageAlt === 'string' && item.imageAlt) {
+    return item.imageAlt;
+  }
+  return item.name;
+}

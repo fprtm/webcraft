@@ -64,14 +64,18 @@ export interface SeoConfig {
 
 export interface IntegrationsConfig {
   /** GA4 measurement ID, e.g. "G-XXXXX". */
-  googleAnalytics?: string;
-  metaPixel?: string;
-  googleTagManager?: string;
+  googleAnalytics?: string | undefined;
+  metaPixel?: string | undefined;
+  googleTagManager?: string | undefined;
+  /** Plausible site identifier — usually the bare domain. */
+  plausibleDomain?: string | undefined;
+  /** Toggle Vercel Analytics — only effective when hosted on Vercel. */
+  vercelAnalytics?: boolean | undefined;
   /** Server-only env reference; never leak to client. */
-  fonnteToken?: string;
+  fonnteToken?: string | undefined;
   /** SMTP / Nodemailer config keys; values come from env. */
-  emailFrom?: string;
-  emailTo?: string;
+  emailFrom?: string | undefined;
+  emailTo?: string | undefined;
 }
 
 export interface FeatureFlags {
@@ -85,6 +89,23 @@ export interface FeatureFlags {
 
 /** Page identifier → ordered block sequence. */
 export type PageBlocks = Record<string, BlockInstance[]>;
+
+/**
+ * Optional per-site i18n override. Keys layered on top of `@webcraft/i18n`
+ * defaults. Activate by setting `features.multiLanguage = true` and
+ * picking `defaultLocale`. Each key uses the dotted convention used by
+ * `@webcraft/i18n`'s `t()` helper.
+ */
+export interface I18nConfig {
+  defaultLocale: 'id' | 'en';
+  /** Locales the site is published in. */
+  locales: Array<'id' | 'en'>;
+  /** Override or extend default dictionaries. */
+  overrides?: {
+    id?: Record<string, string>;
+    en?: Record<string, string>;
+  };
+}
 
 /**
  * Single source of truth per client.
@@ -112,4 +133,7 @@ export interface SiteConfig {
 
   // ─── Layout ─────────────────────────────────────────────────
   pages: PageBlocks;
+
+  /** Optional i18n setup. Only honoured when features.multiLanguage = true. */
+  i18n?: I18nConfig;
 }

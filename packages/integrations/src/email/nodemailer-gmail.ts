@@ -21,9 +21,7 @@ export function createGmailTransport({
   appPassword = process.env.GMAIL_APP_PASSWORD,
 }: GmailTransportOptions = {}): Transporter {
   if (!user || !appPassword) {
-    throw new Error(
-      '[createGmailTransport] GMAIL_USER and GMAIL_APP_PASSWORD must be set',
-    );
+    throw new Error('[createGmailTransport] GMAIL_USER and GMAIL_APP_PASSWORD must be set');
   }
   return nodemailer.createTransport({
     service: 'gmail',
@@ -46,6 +44,22 @@ export interface SendLeadEmailOptions {
   transport?: Transporter;
 }
 
+/**
+ * Strip CR/LF/NUL from a single email header value. Header injection
+ * (e.g. a `name` containing `\nBcc: victim@x.com`) is the classic SMTP
+ * abuse vector — Nodemailer doesn't validate by default.
+ */
+function sanitizeHeader(value: string): string {
+  return value.replace(/[\r\n ]+/g, ' ').slice(0, 256);
+}
+
+/** Reject obviously malformed addresses before passing to SMTP. */
+function isValidEmail(addr: string): boolean {
+  // Conservative: ASCII local + domain, no whitespace, max 254 chars.
+  if (addr.length > 254) return false;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(addr);
+}
+
 export async function sendLeadEmail({
   from = process.env.EMAIL_FROM ?? process.env.GMAIL_USER,
   to = process.env.EMAIL_TO ?? process.env.GMAIL_USER,
@@ -58,6 +72,17 @@ export async function sendLeadEmail({
   if (!from || !to) {
     throw new Error('[sendLeadEmail] from/to addresses are required');
   }
+  if (!isValidEmail(from) || !isValidEmail(to)) {
+    throw new Error('[sendLeadEmail] from/to must be valid email addresses');
+  }
+  const safeReplyTo = replyTo && isValidEmail(replyTo) ? replyTo : undefined;
   const tx = transport ?? createGmailTransport();
-  return tx.sendMail({ from, to, subject, text, html, replyTo });
+  return tx.sendMail({
+    from,
+    to,
+    subject: sanitizeHeader(subject),
+    ...(text ? { text } : {}),
+    ...(html ? { html } : {}),
+    ...(safeReplyTo ? { replyTo: safeReplyTo } : {}),
+  });
 }

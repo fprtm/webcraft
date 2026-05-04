@@ -1,29 +1,11 @@
 import type { ComponentType } from 'react';
 import type { BlockInstance, SiteConfig } from '@webcraft/types';
-import {
-  HeroCentered,
-  HeroMinimal,
-  HeroSplitWithCta,
-  HeroVideoBg,
-} from './hero';
-import {
-  FeaturesAlternatingImage,
-  FeaturesCardsElevated,
-  FeaturesIconsGrid,
-} from './features';
+import { HeroCentered, HeroMinimal, HeroSplitWithCta, HeroVideoBg } from './hero';
+import { FeaturesAlternatingImage, FeaturesCardsElevated, FeaturesIconsGrid } from './features';
 import { CatalogGrid, CatalogListDetailed, CatalogMasonry } from './catalog';
-import {
-  CtaBannerSimple,
-  CtaBannerSplit,
-  CtaFooterCta,
-  CtaWaFloating,
-} from './cta';
+import { CtaBannerSimple, CtaBannerSplit, CtaFooterCta, CtaWaFloating } from './cta';
 import { FooterDetailedMultiColumn, FooterSimple } from './footer';
-import {
-  GalleryGridUniform,
-  GalleryLightboxCarousel,
-  GalleryMasonry,
-} from './gallery';
+import { GalleryGridUniform, GalleryLightboxCarousel, GalleryMasonry } from './gallery';
 import { LogoCloudGrid, LogoCloudMarquee } from './logo-cloud';
 import { MapEmbedGoogle, MapEmbedWithInfo } from './map';
 import { PricingCards, PricingTable } from './pricing';
@@ -33,17 +15,19 @@ import { BookingCalendarForm, BookingInlineForm } from './booking';
 import { BeforeAfterSideBySide, BeforeAfterSlider } from './before-after';
 import { MenuCategoryTabs, MenuListGrouped } from './menu';
 import { ListingGridWithFilter, ListingMapWithList } from './listing';
-import {
-  ContactFormElevated,
-  ContactFormWithInfo,
-  ContactInfoOnly,
-} from './contact';
+import { ContactFormElevated, ContactFormWithInfo, ContactInfoOnly } from './contact';
 import { FaqAccordion } from './faq';
 import {
   TestimonialsCardsGrid,
   TestimonialsCarousel,
   TestimonialsSingleSpotlight,
 } from './testimonials';
+import {
+  CourseCurriculumModulesList,
+  CourseCurriculumAccordionWithOutcomes,
+} from './course-curriculum';
+import { TreatmentListCardsWithDuration, TreatmentListListWithPrice } from './treatment-list';
+import { QuoteBuilderFormStep, QuoteBuilderInstantEstimate } from './quote-builder';
 import type { BlockComponentProps } from './shared';
 
 /**
@@ -119,6 +103,16 @@ const REGISTRY: Record<string, AnyBlockComponent> = {
   'testimonials:cards-grid': TestimonialsCardsGrid as AnyBlockComponent,
   'testimonials:carousel': TestimonialsCarousel as AnyBlockComponent,
   'testimonials:single-spotlight': TestimonialsSingleSpotlight as AnyBlockComponent,
+
+  'course-curriculum:modules-list': CourseCurriculumModulesList as AnyBlockComponent,
+  'course-curriculum:accordion-with-outcomes':
+    CourseCurriculumAccordionWithOutcomes as AnyBlockComponent,
+
+  'treatment-list:cards-with-duration': TreatmentListCardsWithDuration as AnyBlockComponent,
+  'treatment-list:list-with-price': TreatmentListListWithPrice as AnyBlockComponent,
+
+  'quote-builder:form-step': QuoteBuilderFormStep as AnyBlockComponent,
+  'quote-builder:instant-estimate': QuoteBuilderInstantEstimate as AnyBlockComponent,
 };
 
 const DEFAULT_VARIANTS: Record<string, string> = {
@@ -135,6 +129,9 @@ const DEFAULT_VARIANTS: Record<string, string> = {
   'before-after': 'slider',
   menu: 'category-tabs',
   listing: 'grid-with-filter',
+  'course-curriculum': 'modules-list',
+  'treatment-list': 'cards-with-duration',
+  'quote-builder': 'form-step',
   cta: 'banner-simple',
   footer: 'simple',
   contact: 'form-with-info',
