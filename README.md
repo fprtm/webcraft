@@ -6,7 +6,7 @@
 **Status:** v0.5.0 — production-ready · 100% PRD complete (177 items)
 **Stack:** Next.js 16 · React 19 · TypeScript 5.9 (strict + `exactOptionalPropertyTypes`) · Tailwind v4 · Shadcn UI · Framer Motion 12 · MDX
 **Package manager:** Bun 1.3+
-**Spec:** [`PRD.md`](./PRD.md) · [`CHANGELOG.md`](./CHANGELOG.md)
+**Spec:** [`PRD.md`](./PRD.md) · [`CHANGELOG.md`](./CHANGELOG.md) · [`ROADMAP.md`](./ROADMAP.md)
 
 ---
 

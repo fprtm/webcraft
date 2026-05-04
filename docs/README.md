@@ -67,5 +67,6 @@ Untuk developer dan code reviewer.
 
 - **Spec lengkap:** [`../PRD.md`](../PRD.md) — 177 actionable items, 100% complete
 - **Per-version diff:** [`../CHANGELOG.md`](../CHANGELOG.md)
+- **Roadmap & rencana:** [`../ROADMAP.md`](../ROADMAP.md) — apa yang belum + Phase 6–10 plans
 - **Quick start dev:** [`../README.md#quick-start-5-menit-dari-prompt-sampai-bun-dev`](../README.md)
 - **Contributing:** [`../CONTRIBUTING.md`](../CONTRIBUTING.md)
