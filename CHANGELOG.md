@@ -4,6 +4,61 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] — 2026-05-04
+
+Phase 3 release. Completes the industry-specific block grid, upgrades all forms
+to React Hook Form + Zod, ships Framer Motion animation primitives, enables
+`exactOptionalPropertyTypes`, wires Vitest, and delivers the full business
+documentation suite.
+
+### Added
+
+- `@webcraft/blocks`
+  - **Industry blocks**: Course Curriculum (×2 — modules-list,
+    accordion-with-outcomes), Treatment List (×2 — cards-with-duration,
+    list-with-price), Quote Builder (×2 — form-step, instant-estimate).
+  - **Motion primitives** (`@webcraft/blocks/motion`): `FadeIn`, `SlideIn`,
+    `StaggerContainer`, `ScaleOnHover` — all respect `useReducedMotion`.
+  - **React Hook Form + Zod** form validation on `ContactForm`,
+    `BookingCalendarForm`, `BookingInlineForm`, and `QuoteBuilderFormStep`.
+  - **Vitest** test suite (`vitest.config.ts` + `src/__tests__/`): format
+    utilities + course curriculum data shape tests (6 tests, 2 files).
+- `@webcraft/types`
+  - `CourseCurriculumVariant`, `TreatmentListVariant`, `QuoteBuilderVariant`
+    union types + `BlockInstance` extended with 3 new industry blocks.
+- `@webcraft/typescript-config`
+  - `exactOptionalPropertyTypes: true` enabled; all 21 affected block files
+    and `IntegrationsConfig` updated to comply.
+- `docs/` (9 new files):
+  - `onboarding-form-template.md`
+  - `development-timeline-checklist.md`
+  - `post-launch-care-schedule.md`
+  - `pricing-packages.md`
+  - `add-ons-list.md`
+  - `retainer-tiers.md`
+  - `sales-framing.md`
+  - `phase-0-sales-playbook.md`
+  - `phase-4-marketing-checklist.md`
+
+### Changed
+
+- `apps/template-base/app/layout.tsx`: analytics components
+  (`GoogleAnalytics`, `GoogleTagManager`, `MetaPixel`) now rendered
+  conditionally — fixes `exactOptionalPropertyTypes` violation and avoids
+  mounting analytics components when IDs are undefined.
+- `@webcraft/types` `IntegrationsConfig`: optional string props now typed as
+  `string | undefined` to satisfy `exactOptionalPropertyTypes`.
+- `packages/blocks/package.json`: added `test`/`test:watch` scripts.
+
+### Dependencies
+
+- `framer-motion` ^12 added to `@webcraft/blocks`
+- `react-hook-form` ^7, `@hookform/resolvers` ^5, `zod` ^4 added to
+  `@webcraft/blocks`
+- `vitest`, `@vitejs/plugin-react`, `jsdom`, `@testing-library/react`,
+  `@testing-library/jest-dom`, `@testing-library/user-event` added as
+  devDependencies
+
 ## [0.2.0]
 
 Phase 2 release. Completes the universal + industry block grid, ships the

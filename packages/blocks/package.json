@@ -23,17 +23,27 @@
     "./listing": "./src/listing/index.ts",
     "./faq": "./src/faq/index.ts",
     "./testimonials": "./src/testimonials/index.ts",
+    "./course-curriculum": "./src/course-curriculum/index.ts",
+    "./treatment-list": "./src/treatment-list/index.ts",
+    "./quote-builder": "./src/quote-builder/index.ts",
+    "./motion": "./src/motion/index.ts",
     "./registry": "./src/registry.tsx"
   },
   "scripts": {
     "lint": "eslint . --max-warnings 0",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
+    "@hookform/resolvers": "^5.2.2",
     "@webcraft/integrations": "*",
     "@webcraft/types": "*",
     "@webcraft/ui": "*",
-    "lucide-react": "^0.545.0"
+    "framer-motion": "^12.38.0",
+    "lucide-react": "^0.545.0",
+    "react-hook-form": "^7.75.0",
+    "zod": "^4.4.2"
   },
   "peerDependencies": {
     "next": "^16.0.0",
@@ -41,6 +51,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@testing-library/user-event": "^14.6.1",
     "@types/node": "^22.15.3",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",

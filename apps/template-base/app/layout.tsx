@@ -30,16 +30,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang={site.locale ?? 'id'}
-      className={`${fontBody.variable} ${fontHeading.variable}`}
-    >
+    <html lang={site.locale ?? 'id'} className={`${fontBody.variable} ${fontHeading.variable}`}>
       <body>
-        <GoogleTagManagerNoscript containerId={site.integrations.googleTagManager} />
+        {site.integrations.googleTagManager ? (
+          <GoogleTagManagerNoscript containerId={site.integrations.googleTagManager} />
+        ) : null}
         {children}
-        <GoogleAnalytics measurementId={site.integrations.googleAnalytics} />
-        <GoogleTagManager containerId={site.integrations.googleTagManager} />
-        <MetaPixel pixelId={site.integrations.metaPixel} />
+        {site.integrations.googleAnalytics ? (
+          <GoogleAnalytics measurementId={site.integrations.googleAnalytics} />
+        ) : null}
+        {site.integrations.googleTagManager ? (
+          <GoogleTagManager containerId={site.integrations.googleTagManager} />
+        ) : null}
+        {site.integrations.metaPixel ? <MetaPixel pixelId={site.integrations.metaPixel} /> : null}
       </body>
     </html>
   );

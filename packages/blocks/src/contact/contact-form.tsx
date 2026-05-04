@@ -1,8 +1,20 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
 import { Button } from '@webcraft/ui/button';
 import { Input } from '@webcraft/ui/input';
+
+const schema = z.object({
+  name: z.string().min(2, 'Nama minimal 2 karakter'),
+  email: z.string().email('Format email tidak valid'),
+  phone: z.string().optional(),
+  message: z.string().min(10, 'Pesan minimal 10 karakter'),
+});
+
+type FormValues = z.infer<typeof schema>;
 
 export interface ContactFormProps {
   action: string;
@@ -10,97 +22,112 @@ export interface ContactFormProps {
   successMessage: string;
 }
 
-type Status = 'idle' | 'sending' | 'success' | 'error';
-
 export function ContactForm({ action, submitLabel, successMessage }: ContactFormProps) {
-  const [status, setStatus] = useState<Status>('idle');
-  const [errorMsg, setErrorMsg] = useState<string>('');
+  const [serverError, setServerError] = useState('');
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setStatus('sending');
-    setErrorMsg('');
-    const form = e.currentTarget;
-    const fd = new FormData(form);
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting, isSubmitSuccessful },
+  } = useForm<FormValues>({ resolver: zodResolver(schema) });
+
+  async function onSubmit(values: FormValues) {
+    setServerError('');
     try {
-      const res = await fetch(action, { method: 'POST', body: fd });
-      if (!res.ok) {
-        const text = await res.text();
-        throw new Error(text || `HTTP ${res.status}`);
-      }
-      setStatus('success');
-      form.reset();
+      const res = await fetch(action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      reset();
     } catch (err) {
-      setStatus('error');
-      setErrorMsg(err instanceof Error ? err.message : 'Gagal mengirim');
+      setServerError(err instanceof Error ? err.message : 'Gagal mengirim');
+      throw err;
     }
   }
 
-  if (status === 'success') {
+  if (isSubmitSuccessful) {
     return (
-      <p className="rounded-lg border border-border bg-muted/30 p-4 text-sm text-foreground">
+      <p className="border-border bg-muted/30 text-foreground rounded-lg border p-4 text-sm">
         {successMessage}
       </p>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
       <div>
-        <label className="text-sm font-medium text-foreground" htmlFor="contact-name">
+        <label className="text-foreground text-sm font-medium" htmlFor="contact-name">
           Nama
         </label>
         <Input
           id="contact-name"
-          name="name"
-          required
           autoComplete="name"
           className="mt-1"
+          aria-invalid={!!errors.name}
+          {...register('name')}
         />
+        {errors.name ? (
+          <p className="text-destructive mt-1 text-xs" role="alert">
+            {errors.name.message}
+          </p>
+        ) : null}
       </div>
       <div>
-        <label className="text-sm font-medium text-foreground" htmlFor="contact-email">
+        <label className="text-foreground text-sm font-medium" htmlFor="contact-email">
           Email
         </label>
         <Input
           id="contact-email"
-          name="email"
           type="email"
-          required
           autoComplete="email"
           className="mt-1"
+          aria-invalid={!!errors.email}
+          {...register('email')}
         />
+        {errors.email ? (
+          <p className="text-destructive mt-1 text-xs" role="alert">
+            {errors.email.message}
+          </p>
+        ) : null}
       </div>
       <div>
-        <label className="text-sm font-medium text-foreground" htmlFor="contact-phone">
+        <label className="text-foreground text-sm font-medium" htmlFor="contact-phone">
           WhatsApp / Telepon
         </label>
         <Input
           id="contact-phone"
-          name="phone"
           type="tel"
           autoComplete="tel"
           className="mt-1"
+          {...register('phone')}
         />
       </div>
       <div>
-        <label className="text-sm font-medium text-foreground" htmlFor="contact-message">
+        <label className="text-foreground text-sm font-medium" htmlFor="contact-message">
           Pesan
         </label>
         <textarea
           id="contact-message"
-          name="message"
-          required
           rows={4}
-          className="mt-1 flex w-full rounded-md border border-border bg-background px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          aria-invalid={!!errors.message}
+          className="border-border bg-background placeholder:text-muted-foreground focus-visible:ring-ring mt-1 flex w-full rounded-md border px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1"
+          {...register('message')}
         />
+        {errors.message ? (
+          <p className="text-destructive mt-1 text-xs" role="alert">
+            {errors.message.message}
+          </p>
+        ) : null}
       </div>
-      <Button type="submit" disabled={status === 'sending'} className="w-full">
-        {status === 'sending' ? 'Mengirim…' : submitLabel}
+      <Button type="submit" disabled={isSubmitting} className="w-full">
+        {isSubmitting ? 'Mengirim…' : submitLabel}
       </Button>
-      {status === 'error' ? (
-        <p className="text-sm text-destructive" role="alert">
-          {errorMsg}
+      {serverError ? (
+        <p className="text-destructive text-sm" role="alert">
+          {serverError}
         </p>
       ) : null}
     </form>

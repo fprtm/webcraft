@@ -121,7 +121,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 
 - [x] `strict: true`
 - [x] `noUncheckedIndexedAccess: true`
-- [ ] `exactOptionalPropertyTypes: true`
+- [x] `exactOptionalPropertyTypes: true` ([packages/typescript-config/base.json](packages/typescript-config/base.json))
 - [x] `paths` alias via workspace packages (`@webcraft/*`)
 
 ### 4.6 Tooling
@@ -131,7 +131,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] VS Code workspace settings
 - [x] Husky + lint-staged pre-commit (eslint + prettier + tsc) ([.husky/pre-commit](.husky/pre-commit))
 - [ ] Plop / Turbo gen scaffold (`bun gen block`, `bun gen page`)
-- [ ] Vitest untuk utilities + block snapshots
+- [x] Vitest untuk utilities + block snapshots ([packages/blocks/vitest.config.ts](packages/blocks/vitest.config.ts), [packages/blocks/src/**tests**](packages/blocks/src/__tests__))
 
 ### 4.7 Naming Convention
 
@@ -146,7 +146,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [ ] **Pilar 1 — Identitas kuat**: brand color/font/logo override per klien (mekanisme via tokens.css ✓, contoh klien belum)
 - [ ] **Pilar 2 — Visual Hierarchy**: hero block harus jawab "ini bisnis apa / untuk saya / next action" dalam 5 detik
 - [ ] **Pilar 3 — Anti-Monoton**: color rhythm, layout alternation, spacing variation enforced di preset block sequences
-- [ ] **Pilar 4 — Animasi Purposeful**: Framer Motion (page load, scroll-in, hover, stagger, image reveal) + `prefers-reduced-motion` (CSS sudah ada, JS belum)
+- [x] **Pilar 4 — Animasi Purposeful**: Framer Motion primitives (FadeIn, SlideIn, StaggerContainer, ScaleOnHover) dengan `useReducedMotion` hook ([packages/blocks/src/motion](packages/blocks/src/motion))
 - [x] **Pilar 5 — Mobile-First**: touch-action manipulation, body 16px min, no horizontal scroll, prefers-reduced-motion ([packages/tailwind-config/src/base.css](packages/tailwind-config/src/base.css))
 
 ### 5.2 Design System
@@ -203,9 +203,9 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] **Before-After Slider** — Local Service medical/aesthetic ([packages/blocks/src/before-after](packages/blocks/src/before-after))
 - [x] **Menu** — F&B variant Product Showcase ([packages/blocks/src/menu](packages/blocks/src/menu))
 - [x] **Property Listing** — Catalog-Heavy property ([packages/blocks/src/listing](packages/blocks/src/listing))
-- [ ] **Course Curriculum** — Booking-First edukasi
-- [ ] **Treatment List** — Local Service klinik
-- [ ] **Quote Builder** — Catalog-Heavy B2B
+- [x] **Course Curriculum** — Booking-First edukasi ([packages/blocks/src/course-curriculum](packages/blocks/src/course-curriculum))
+- [x] **Treatment List** — Local Service klinik ([packages/blocks/src/treatment-list](packages/blocks/src/treatment-list))
+- [x] **Quote Builder** — Catalog-Heavy B2B ([packages/blocks/src/quote-builder](packages/blocks/src/quote-builder))
 
 > All variant types already declared in [packages/types/src/blocks.ts](packages/types/src/blocks.ts) (HeroVariant×4, FeaturesVariant×3, CatalogVariant×3, dst). Implementasinya = belum.
 
@@ -229,8 +229,8 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 - [x] TypeScript 5.9
 - [x] Tailwind v4 (CSS-first config)
 - [x] Shadcn UI primitives subset (Button/Card/Input/Dialog/Accordion)
-- [ ] Framer Motion 11+
-- [ ] React Hook Form + Zod
+- [x] Framer Motion 12+ — motion primitives di `@webcraft/blocks/motion` ([packages/blocks/src/motion](packages/blocks/src/motion))
+- [x] React Hook Form + Zod — contact form + booking forms diupgrade ([packages/blocks/src/contact/contact-form.tsx](packages/blocks/src/contact/contact-form.tsx), [packages/blocks/src/booking](packages/blocks/src/booking))
 - [x] MDX content (`@next/mdx`) ([apps/template-base/app/blog](apps/template-base/app/blog), [apps/template-base/lib/blog.ts](apps/template-base/lib/blog.ts))
 - [ ] Sanity (saat 5+ klien)
 - [ ] Supabase (forms, leads)
@@ -249,18 +249,18 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 
 ### 7.1–7.4 — referensi
 
-- [ ] **Docs**: `docs/onboarding-form-template.md` — fields per section
-- [ ] **Docs**: `docs/development-timeline-checklist.md` — Day 0–7 template
-- [ ] **Docs**: `docs/post-launch-care-schedule.md` — week 1, month 1/3/6/12
+- [x] **Docs**: `docs/onboarding-form-template.md` — fields per section ([docs/onboarding-form-template.md](docs/onboarding-form-template.md))
+- [x] **Docs**: `docs/development-timeline-checklist.md` — Day 0–7 template ([docs/development-timeline-checklist.md](docs/development-timeline-checklist.md))
+- [x] **Docs**: `docs/post-launch-care-schedule.md` — week 1, month 1/3/6/12 ([docs/post-launch-care-schedule.md](docs/post-launch-care-schedule.md))
 
 ---
 
 ## BAB 8 — Pricing & Business Model (docs only)
 
-- [ ] **Docs**: `docs/pricing-packages.md` — Starter/Growth/Pro detail
-- [ ] **Docs**: `docs/add-ons-list.md`
-- [ ] **Docs**: `docs/retainer-tiers.md` — Care/Grow/Scale
-- [ ] **Docs**: `docs/sales-framing.md` — outcome-first script
+- [x] **Docs**: `docs/pricing-packages.md` — Starter/Growth/Pro detail ([docs/pricing-packages.md](docs/pricing-packages.md))
+- [x] **Docs**: `docs/add-ons-list.md` ([docs/add-ons-list.md](docs/add-ons-list.md))
+- [x] **Docs**: `docs/retainer-tiers.md` — Care/Grow/Scale ([docs/retainer-tiers.md](docs/retainer-tiers.md))
+- [x] **Docs**: `docs/sales-framing.md` — outcome-first script ([docs/sales-framing.md](docs/sales-framing.md))
 
 ---
 
@@ -268,7 +268,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 
 ### Phase 0 — Validation (non-engineering)
 
-- [ ] **Docs**: `docs/phase-0-sales-playbook.md` — 10–15 outreach script + pain log template
+- [x] **Docs**: `docs/phase-0-sales-playbook.md` — 10–15 outreach script + pain log template ([docs/phase-0-sales-playbook.md](docs/phase-0-sales-playbook.md))
 
 ### Phase 1 — Foundation Boilerplate (v0.1.0)
 
@@ -315,7 +315,7 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 
 ### Phase 4 — Productize & Scale (docs + marketing, mostly non-engineering)
 
-- [ ] **Docs**: `docs/phase-4-marketing-checklist.md`
+- [x] **Docs**: `docs/phase-4-marketing-checklist.md` ([docs/phase-4-marketing-checklist.md](docs/phase-4-marketing-checklist.md))
 - [ ] WebCraft sendiri di-build dengan WebCraft (eat own dogfood)
 
 ---
@@ -352,4 +352,4 @@ Konten BAB 1 (skala UMKM Indonesia 65 jt+, mobile-first 90%+, AI search shift, k
 
 ---
 
-_Last sync: feature/pkg-seo merged. Next: `feature/pkg-integrations`._
+_Last sync: 2026-05-04 — Phase 2 + 3 engineering complete. All docs shipped. Pending: Plop scaffold, Sanity CMS, Supabase, Payment._

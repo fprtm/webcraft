@@ -2,12 +2,20 @@ import Image from 'next/image';
 import type { BlockComponentProps } from '../shared';
 import type { GalleryData } from './types';
 
-export function GalleryHeader({ heading, subheading }: { heading?: string; subheading?: string }) {
+export function GalleryHeader({
+  heading,
+  subheading,
+}: {
+  heading?: string | undefined;
+  subheading?: string | undefined;
+}) {
   if (!heading && !subheading) return null;
   return (
     <header className="mx-auto mb-12 max-w-2xl text-center">
-      {heading ? <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{heading}</h2> : null}
-      {subheading ? <p className="mt-3 text-base text-muted-foreground">{subheading}</p> : null}
+      {heading ? (
+        <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{heading}</h2>
+      ) : null}
+      {subheading ? <p className="text-muted-foreground mt-3 text-base">{subheading}</p> : null}
     </header>
   );
 }
@@ -22,7 +30,7 @@ export function GalleryMasonry({ data }: BlockComponentProps<GalleryData>) {
           {data.items.map((item, idx) => (
             <figure
               key={`${item.src}-${idx}`}
-              className="mb-3 overflow-hidden rounded-lg break-inside-avoid"
+              className="mb-3 break-inside-avoid overflow-hidden rounded-lg"
             >
               <Image
                 src={item.src}
@@ -33,7 +41,7 @@ export function GalleryMasonry({ data }: BlockComponentProps<GalleryData>) {
                 className="h-auto w-full object-cover"
               />
               {item.caption ? (
-                <figcaption className="mt-1 text-xs text-muted-foreground">
+                <figcaption className="text-muted-foreground mt-1 text-xs">
                   {item.caption}
                 </figcaption>
               ) : null}

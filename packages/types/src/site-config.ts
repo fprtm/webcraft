@@ -64,14 +64,14 @@ export interface SeoConfig {
 
 export interface IntegrationsConfig {
   /** GA4 measurement ID, e.g. "G-XXXXX". */
-  googleAnalytics?: string;
-  metaPixel?: string;
-  googleTagManager?: string;
+  googleAnalytics?: string | undefined;
+  metaPixel?: string | undefined;
+  googleTagManager?: string | undefined;
   /** Server-only env reference; never leak to client. */
-  fonnteToken?: string;
+  fonnteToken?: string | undefined;
   /** SMTP / Nodemailer config keys; values come from env. */
-  emailFrom?: string;
-  emailTo?: string;
+  emailFrom?: string | undefined;
+  emailTo?: string | undefined;
 }
 
 export interface FeatureFlags {

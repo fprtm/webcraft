@@ -2,11 +2,11 @@ import type { SiteConfig } from '@webcraft/types';
 import { buildWaLink } from '@webcraft/integrations/whatsapp';
 
 /** Shortcut: build a wa.me link from a SiteConfig. */
-export function siteWaLink(site: SiteConfig, message?: string): string {
-  return buildWaLink({
-    phone: site.contact.whatsapp,
-    message: message ?? site.contact.waDefaultMessage,
-  });
+export function siteWaLink(site: SiteConfig, message?: string | undefined): string {
+  const opts: { phone: string; message?: string } = { phone: site.contact.whatsapp };
+  const msg = message ?? site.contact.waDefaultMessage;
+  if (msg !== undefined) opts.message = msg;
+  return buildWaLink(opts);
 }
 
 /** Format an IDR amount with thousands separators. */

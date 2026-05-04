@@ -17,6 +17,10 @@ export * from './menu';
 export * from './listing';
 export * from './faq';
 export * from './testimonials';
+export * from './course-curriculum';
+export * from './treatment-list';
+export * from './quote-builder';
+export * from './motion';
 export {
   RenderBlock,
   RenderBlocks,
