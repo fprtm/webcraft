@@ -33,7 +33,7 @@ export function TeamGridPhotos({ data }: BlockComponentProps<TeamData>) {
                 <div className="bg-muted relative mx-auto h-40 w-40 overflow-hidden rounded-full">
                   <Image
                     src={member.photo}
-                    alt={member.name}
+                    alt={member.photoAlt ?? `${member.name} — ${member.role}`}
                     fill
                     sizes="160px"
                     className="object-cover"

@@ -92,10 +92,7 @@ export function faqSchema(faqs: Faq[]): Record<string, unknown> {
   };
 }
 
-export function serviceSchema(
-  site: SiteConfig,
-  service: Service
-): Record<string, unknown> {
+export function serviceSchema(site: SiteConfig, service: Service): Record<string, unknown> {
   return {
     '@context': SCHEMA_CONTEXT,
     '@type': 'Service',
@@ -113,10 +110,7 @@ export function serviceSchema(
   };
 }
 
-export function productSchema(
-  site: SiteConfig,
-  product: Product
-): Record<string, unknown> {
+export function productSchema(site: SiteConfig, product: Product): Record<string, unknown> {
   return {
     '@context': SCHEMA_CONTEXT,
     '@type': 'Product',
@@ -129,16 +123,14 @@ export function productSchema(
       price: product.price,
       priceCurrency: 'IDR',
       availability:
-        product.inStock === false
-          ? 'https://schema.org/OutOfStock'
-          : 'https://schema.org/InStock',
+        product.inStock === false ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
     },
   };
 }
 
 export function reviewSchema(
   site: SiteConfig,
-  testimonials: Testimonial[]
+  testimonials: Testimonial[],
 ): Record<string, unknown> {
   return {
     '@context': SCHEMA_CONTEXT,
@@ -159,8 +151,7 @@ export function reviewSchema(
       ? {
           '@type': 'AggregateRating',
           ratingValue: (
-            testimonials.reduce((sum, t) => sum + (t.rating ?? 5), 0) /
-            testimonials.length
+            testimonials.reduce((sum, t) => sum + (t.rating ?? 5), 0) / testimonials.length
           ).toFixed(1),
           reviewCount: testimonials.length,
         }
@@ -183,10 +174,7 @@ export interface EventSchemaInput {
 }
 
 /** Event schema for wedding/course/workshop pages. */
-export function eventSchema(
-  site: SiteConfig,
-  event: EventSchemaInput
-): Record<string, unknown> {
+export function eventSchema(site: SiteConfig, event: EventSchemaInput): Record<string, unknown> {
   return {
     '@context': SCHEMA_CONTEXT,
     '@type': 'Event',
@@ -218,6 +206,63 @@ export function eventSchema(
         availability: 'https://schema.org/InStock',
       },
     }),
+  };
+}
+
+// ─── Person + Credential (YMYL: medical, legal, financial) ──────────────────
+export interface CredentialInput {
+  /** e.g. "Dokter Spesialis Kulit", "STR No. 1234567" */
+  name: string;
+  /** e.g. "Universitas Indonesia" */
+  recognizedBy?: string;
+  /** ISO date when issued. */
+  dateIssued?: string;
+  /** Type, e.g. "license", "degree", "certification" */
+  credentialCategory?: string;
+}
+
+export interface PersonInput {
+  name: string;
+  /** Job title, e.g. "Dokter Spesialis Kulit & Kelamin". */
+  jobTitle?: string;
+  description?: string;
+  image?: string;
+  /** Profile page URL relative to site root, e.g. "/tim/dr-andi". */
+  url?: string;
+  /** Credentials, used as `hasCredential`. Drives YMYL E-E-A-T signals. */
+  credentials?: CredentialInput[];
+  sameAs?: string[];
+}
+
+/**
+ * Person schema with EducationalOccupationalCredential — required for YMYL
+ * niches (medical, legal, financial) so search engines can verify expertise.
+ *
+ * See PRD BAB 3.5 author/expertise signals.
+ */
+export function personSchema(site: SiteConfig, person: PersonInput): Record<string, unknown> {
+  return {
+    '@context': SCHEMA_CONTEXT,
+    '@type': 'Person',
+    name: person.name,
+    ...(person.jobTitle && { jobTitle: person.jobTitle }),
+    ...(person.description && { description: person.description }),
+    ...(person.image && { image: person.image }),
+    ...(person.url && { url: `${baseUrl(site)}${person.url}` }),
+    worksFor: { '@id': `${baseUrl(site)}#business` },
+    ...(person.credentials &&
+      person.credentials.length > 0 && {
+        hasCredential: person.credentials.map((c) => ({
+          '@type': 'EducationalOccupationalCredential',
+          name: c.name,
+          ...(c.recognizedBy && {
+            recognizedBy: { '@type': 'Organization', name: c.recognizedBy },
+          }),
+          ...(c.dateIssued && { dateCreated: c.dateIssued }),
+          ...(c.credentialCategory && { credentialCategory: c.credentialCategory }),
+        })),
+      }),
+    ...(person.sameAs && person.sameAs.length > 0 && { sameAs: person.sameAs }),
   };
 }
 

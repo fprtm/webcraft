@@ -4,7 +4,7 @@ import Link from 'next/link';
 import type { BlockComponentProps } from '../shared';
 import { formatIdr } from '../shared';
 import type { CatalogData } from './types';
-import { getCatalogItemImage } from './types';
+import { getCatalogItemAlt, getCatalogItemImage } from './types';
 
 export function CatalogHeader({
   heading,
@@ -55,7 +55,7 @@ function CatalogCard({ data, item }: { data: CatalogData; item: CatalogData['ite
           <div className="bg-muted relative aspect-[4/3] w-full overflow-hidden">
             <Image
               src={image}
-              alt={item.name}
+              alt={getCatalogItemAlt(item)}
               fill
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               className="object-cover transition-transform duration-500 group-hover:scale-105"
